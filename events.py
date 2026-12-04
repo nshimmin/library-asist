@@ -74,6 +74,25 @@ def _text(value):
     return " ".join(text.split())
 
 
+def _clean_url(url):
+    """The event page's address. WhoFi adds "?method=ical", which downloads a
+    calendar file instead of opening the page."""
+    url = str(url or "").strip()
+    url = re.sub(r"[?&]method=ical\b", "", url)
+    return url
+
+
+def _clean_description(text, calendar_name, url):
+    """Drop what every description repeats: the calendar's name at the start
+    and the event's own link at the end (it has its own line)."""
+    if calendar_name and text.startswith(calendar_name):
+        text = text[len(calendar_name):]
+    text = re.sub(r"https?://\S*/calendar/event/\S*", "", text)   # the event's link, any form
+    if url:
+        text = text.replace(url, "")
+    return " ".join(text.split())
+
+
 def _categories(event):
     value = event.get("CATEGORIES")
     if not value:
@@ -85,12 +104,28 @@ def _categories(event):
     return [c for c in out if c.strip()]
 
 
+def feed_reaches(feed=None):
+    """The date of the last event in the feed: vendors often list only a few
+    weeks ahead, so "nothing in February" may just mean "not posted yet"."""
+    import icalendar
+    calendar = icalendar.Calendar.from_ical(feed if feed is not None else fetch_feed())
+    last = None
+    for ev in calendar.walk("VEVENT"):
+        if ev.get("RRULE"):
+            return None          # a repeating event reaches indefinitely
+        begins, _ = _local(ev.decoded("DTSTART")) if ev.get("DTSTART") else (None, False)
+        if begins and (last is None or begins > last):
+            last = begins
+    return last
+
+
 def upcoming(days=DEFAULT_DAYS, keyword="", now=None, feed=None):
     """Upcoming events as a list of dicts, soonest first."""
     import icalendar
     import recurring_ical_events
 
     calendar = icalendar.Calendar.from_ical(feed if feed is not None else fetch_feed())
+    calendar_name = _text(calendar.get("X-WR-CALNAME"))
     start = now or datetime.now(TIMEZONE)
     end = start + timedelta(days=days)
     words = [w for w in re.findall(r"\w+", keyword.lower()) if len(w) >= 3]
@@ -104,13 +139,18 @@ def upcoming(days=DEFAULT_DAYS, keyword="", now=None, feed=None):
         if begins is None:
             continue
         ends, _ = _local(ev.decoded("DTEND")) if ev.get("DTEND") else (None, False)
+        # 4: an event from midnight to nearly midnight is really all day
+        if (not all_day and ends and begins.hour == 0 and begins.minute == 0
+                and ends.date() == begins.date() and ends.hour == 23 and ends.minute >= 45):
+            all_day = True
+        url = _clean_url(ev.get("URL"))
         item = {
             "title": _text(ev.get("SUMMARY")) or "(untitled event)",
             "start": begins, "end": ends, "all_day": all_day,
             "location": _text(ev.get("LOCATION")),
             "categories": _categories(ev),
-            "description": _text(ev.get("DESCRIPTION")),
-            "url": str(ev.get("URL", "") or ""),
+            "description": _clean_description(_text(ev.get("DESCRIPTION")), calendar_name, url),
+            "url": url,
         }
         if words:
             haystack = " ".join([item["title"], item["description"], item["location"],
@@ -134,27 +174,39 @@ def _when(e, now):
     return text
 
 
-def format_events(events, days, keyword="", now=None):
+def format_events(events, days, keyword="", now=None, reaches=None):
     """The events as text for the assistant: one entry per title, with its dates."""
     now = now or datetime.now(TIMEZONE)
     today = now.strftime("%A, %B %-d, %Y")
     scope = f"the next {days} days" + (f", matching \"{keyword}\"" if keyword else "")
+    reach_note = ""
+    if reaches and reaches < now + timedelta(days=days):
+        reach_note = (f" The calendar only lists events through {reaches.strftime('%A, %B %-d')} so far;"
+                      " later events may not be posted yet.")
     if not events:
         tip = " Try again without a keyword or with more days." if keyword else ""
-        return (f"No events on the library's calendar for {scope} (today is {today}).{tip} "
+        return (f"No events on the library's calendar for {scope} (today is {today}).{tip}{reach_note} "
                 f"Full calendar: {EVENTS_PAGE_URL}")
+
+    # The place most events share (usually the library's address) is said once
+    # (only when every event lists a place, so a blank one isn't mistaken for it)
+    places = [e["location"] for e in events]
+    usual_place = max(set(places), key=places.count) if all(places) else ""
 
     groups = {}   # title -> occurrences, in date order (dicts keep insertion order)
     for e in events:
         groups.setdefault(e["title"], []).append(e)
 
-    lines = [f"Upcoming events from the library's calendar, {scope} (today is {today}). "
-             f"Source: Library Events Calendar ({EVENTS_PAGE_URL})", ""]
+    lines = [f"Upcoming events from the library's calendar, {scope} (today is {today})."
+             + reach_note + f" Source: Library Events Calendar ({EVENTS_PAGE_URL})"]
+    if usual_place:
+        lines.append(f"Events are at {usual_place} unless another place is listed.")
+    lines.append("")
     for title, items in list(groups.items())[:MAX_TITLES]:
         first = items[0]
         tags = "; ".join(first["categories"])
         header = f"- {title}" + (f" [{tags}]" if tags else "")
-        if first["location"]:
+        if first["location"] and first["location"] != usual_place:
             header += f", at {first['location']}"
         lines.append(header)
         dates = [_when(e, now) for e in items[:MAX_DATES_PER_TITLE]]
@@ -182,7 +234,7 @@ def upcoming_events_text(days=DEFAULT_DAYS, keyword=""):
         days = DEFAULT_DAYS
     keyword = (keyword or "").strip()
     try:
-        return format_events(upcoming(days, keyword), days, keyword)
+        return format_events(upcoming(days, keyword), days, keyword, reaches=feed_reaches())
     except Exception as err:   # network trouble, or a feed the parser can't read
         print(f"events: couldn't read the calendar feed: {err!r}")
         return ("The library's event calendar couldn't be reached right now. "
