@@ -55,6 +55,8 @@ Not-found checks (the documents don't cover these; the answer should start "I co
 | Nov 17, 2026 | Folders as collections + incremental builds (PR #10, rebuilt index) | | | | | | | | | | | Spot check (Nick): "answers are pretty solid right now." check_search.py results identical to the old index. |
 | Nov 25, 2026 | Harm Reduction Vending Machine FAQ entry (PR #11) | | | | | | | | | | | Spot check (Nick): vending machine answers were good. |
 | Nov 25, 2026 | WhoFi calendar snapshot removed (PR #13) | | | ✅ | | | | | | | | Spot check (Nick): event questions "look clear now" (a clear not-found answer is right for Q3 until the RSS events tool). |
+| Dec 4, 2026 | Live event calendar: get_upcoming_events tool (PR #17) | | ✅ | ✅ | | | | | | | ✅ | Spot check (Nick): storytime, kids' programs, ESL, and "this weekend" questions looked good. |
+| Dec 4, 2026 | Warmer, more conversational tone in the prompt (commit 47e88da) | | | | | | | | | | | To test: notary, next storytime, passport photos (not-found answer must still start "I couldn't find anything about"). |
 
 **Baseline notes (Nick):** Q1 gave a good date but in the past. Q2 said no, but the library does offer them. Q3 correct: tomorrow, 11/3. Q6 an excellent answer. Q7 said no, but the library does notarize. Q8 had no info. Q9 said "3 worth of copies" instead of "$3 worth." Q10 had good language but didn't name the most common programs.
 
