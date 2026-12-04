@@ -15,7 +15,7 @@ A RAG assistant for small public libraries
 
 ## Structure
 
-- **This is a learning project.** Explain each change simply: what it does and why. For small edits, show the exact before/after lines. Pause before committing or pushing.
+- **This is a learning project, and Nick makes the changes himself.** Explain each change simply: what it does and why. Give him the exact edits in small steps (the file, and the before/after lines or a new file's full contents). He applies them, commits, and pushes. Don't commit, push, or open pull requests yourself unless he asks. Afterwards, review his change and say what to test.
 - **Avoid temporary fixes.** Wait for a good, lasting fix rather than patching around a problem. If a problem is really a missing or wrong source, fix it at the source.
 - **Follow the Humanity AI proposal** (open-weight models only, local information, residents can check answers). Note any divergence in `docs/project-notes.md`.
 - **Package for other libraries.** Prefer general tools over rules tuned to North Liberty; record how-tos and every package used in `docs/implementation-guide.md`.
