@@ -7,3 +7,5 @@ pymupdf
 llama-index-llms-openrouter
 requests
 llama-index-retrievers-bm25
+icalendar
+recurring-ical-events
