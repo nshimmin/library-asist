@@ -19,6 +19,7 @@ from llama_index.core.agent.workflow import AgentWorkflow, ToolCallResult
 from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from search import EMBED_MODEL, HybridSearch, make_reranker   # shared search settings (see search.py)
 from sources import friendly_source   # readable source labels (see sources.py)
+import events                         # upcoming programs, read live from the library's calendar (see events.py)
 from llama_index.llms.groq import Groq
 from llama_index.llms.openrouter import OpenRouter
 
@@ -151,8 +152,8 @@ def load_agent(index_version):
     async def search_documents(query: str) -> str:
         """Search the library's and city's official documents: policies,
         services, fees, rules, room reservations, web pages, board and
-        commission information, events, and the staff FAQ. Use this first
-        for almost every question.
+        commission information, and the staff FAQ. Use this first for
+        almost every question except programs and events.
         Write a short query from the key words in the question. Keep the
         name of any department, board, or program the question mentions:
         it tells the search which one. Don't add the town's name or other
@@ -197,7 +198,20 @@ def load_agent(index_version):
         it in the answer. Returns numbered passages, each labeled with its source."""
         return await run_search(city_code, query)
 
-    tools = [search_documents]
+    async def get_upcoming_events(days: int = 14, keyword: str = "") -> str:
+        """The library's upcoming programs and events, read live from its
+        event calendar: storytimes, classes (including ESL), clubs, and
+        programs for kids, teens, and adults. Use it for any question about
+        what's happening, when the next program is, what's offered for an
+        age group, or whether a class is coming up.
+        days: how far ahead to look (default 14, at most 60).
+        keyword: only for one specific named program, e.g. "storytime" or
+        "ESL". Leave it empty for broad questions like "programs for kids"
+        or "what's happening this weekend", and pick from the full list.
+        Returns events grouped by title, each with its dates and times."""
+        return await asyncio.to_thread(events.upcoming_events_text, days, keyword)
+
+    tools = [search_documents, get_upcoming_events]
     if meetings.size:   # a library with no meeting transcripts gets one tool
         tools.append(search_meeting_records)
     if city_code.size:  # nor does one without a city code
@@ -211,7 +225,9 @@ def load_agent(index_version):
         city meeting content.
 
         Always search before answering. Use search_documents for questions
-        about services, policies, rules, fees, events, and schedules. Use
+        about services, policies, rules, fees, and hours. Use
+        get_upcoming_events for programs, classes, storytimes, and events:
+        what's happening and when. Use
         search_meeting_records only when the question is about what was said
         or decided at a meeting. Use search_city_code for what city law
         says, including what a board or official is legally allowed to do.
@@ -283,7 +299,7 @@ def ask_agent(question: str):
         async for event in handler.stream_events():
             if isinstance(event, ToolCallResult):
                 searches.append({"tool": event.tool_name,
-                                 "query": event.tool_kwargs.get("query", str(event.tool_kwargs)),
+                                 "query": describe_call(event.tool_name, event.tool_kwargs),
                                  "results": str(event.tool_output)})
         response = await handler
         return str(response), searches
@@ -293,7 +309,17 @@ def ask_agent(question: str):
 
 
 SEARCH_LABELS = {"search_documents": "official documents",
-                 "search_meeting_records": "meeting records"}
+                 "search_meeting_records": "meeting records",
+                 "search_city_code": "the city code",
+                 "get_upcoming_events": "the event calendar"}
+
+
+def describe_call(tool, kwargs):
+    """What a tool was asked, in words, for "How I found this"."""
+    if tool == "get_upcoming_events":
+        text = f"the next {kwargs.get('days') or events.DEFAULT_DAYS} days"
+        return text + (f", \"{kwargs['keyword']}\"" if kwargs.get("keyword") else "")
+    return kwargs.get("query", str(kwargs))
 
 
 def show_searches(searches):
@@ -305,7 +331,8 @@ def show_searches(searches):
     with st.expander(f"How I found this ({len(searches)} {label})"):
         for s in searches:
             where = SEARCH_LABELS.get(s.get("tool"), "documents")
-            st.markdown(f"**Searched {where} for:** {s['query']}".replace("$", "\\$"))
+            verb = "Checked" if s.get("tool") == "get_upcoming_events" else "Searched"
+            st.markdown(f"**{verb} {where} for:** {s['query']}".replace("$", "\\$"))
             st.text(s["results"])
 
 

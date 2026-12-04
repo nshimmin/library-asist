@@ -39,6 +39,7 @@ Technically it's a **retrieval-augmented (RAG) assistant**: it searches your doc
 | `llama-index-llms-openrouter` | Optional: connects to OpenRouter (e.g., the fully open OLMo model) | MIT |
 | `llama-index-embeddings-huggingface` | Runs the embedding model (meaning search) and the reranker | MIT |
 | `llama-index-retrievers-bm25` (brings `bm25s`, `PyStemmer`) | Keyword search | MIT |
+| `icalendar` + `recurring-ical-events` | Read the library's event calendar (iCal feed), including repeating events | BSD 2-Clause / LGPL 3.0 |
 | `llama-index-readers-file` + `pymupdf` | Reads PDFs | MIT / AGPL* |
 | `requests` | Sends gap-log notes to GitHub | Apache 2.0 |
 
@@ -83,6 +84,7 @@ The embedding model and reranker download once from Hugging Face and run inside 
 | `inbox/` | Where new documents go (`links.txt` for web addresses) |
 | `sources_raw/` | Originals of converted documents (web pages as downloaded) |
 | `check_search.py` | Shows what the search finds for a question, step by step, with scores (no AI cost) |
+| `events.py` | Reads the library's event calendar live for the events tool; `python events.py` shows what the assistant would get |
 
 ---
 
@@ -224,6 +226,7 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 
 - **Source line:** every chunk is stamped with its document's title and department (e.g., "Room Reservations / Library"), so a section keeps its context and the search can tell boards apart. On pages that cover several boards, each section gets its own department from its heading.
 - **Collections:** official documents, meeting transcripts, and the city code are searched by separate tools, so transcripts and the long code can't crowd out official answers. Each collection is a folder in `data/` (`official/`, `meetings/`, `city_code/`); a collection with no documents gets no tool. The assistant picks the tool from each tool's description; "How I found this" shows which it used.
+- **Live event calendar:** programs and events aren't saved in the index (a copy goes stale); the assistant's `get_upcoming_events` tool reads the calendar's iCal feed when asked, at most once an hour, and gets upcoming events grouped by title with their dates. To set it up: ask your calendar vendor for the iCal feed address and permission to fetch it automatically (many vendors' robots.txt blocks automated tools), then set `EVENTS_FEED_URL` and `EVENTS_PAGE_URL` at the top of `events.py`. Check it with `python events.py`.
 - **Hybrid search:** meaning search and keyword search each find candidates; the lists are merged, a reranker re-scores them, and only passages above a cutoff go to the model (up to 5). Weak matches are dropped, which is what lets the assistant say "I couldn't find anything."
 - **Source citations:** every answer ends with a "Sources:" list with links, limited to passages actually used.
 - **"How I found this":** under each answer, the search query and passages, so anyone can check how an answer was made.
@@ -253,7 +256,7 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 - Meeting transcripts are automatic captions: messy, and they use relative dates ("next month"). The prompt forbids taking dates, fees, or rules from them as current.
 - Each question stands alone; the assistant doesn't remember the previous one yet, so it can't ask and follow up on a clarifying question.
 - Groq's free tier allows about one question per minute.
-- Event calendars and meeting schedules need live feeds (planned).
+- Meeting schedules need a live feed from the city's meeting portal (planned). Events come from the library's calendar feed.
 - Questions are sent to Groq's servers; an offline/local option is a future goal.
 
 ---
