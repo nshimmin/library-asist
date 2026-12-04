@@ -39,6 +39,7 @@ DEPARTMENT_BY_TITLE = [
     (r"\btree\b", "Tree and Storm Water Advisory Board"),
     (r"police", "Police Department"),
     (r"cemetery", "Cemetery Board"),
+    (r"\blibrary\b", "Library"),   # so "library board" and "city council" match first
 ]
 DEFAULT_DEPARTMENT = "City of North Liberty"
 

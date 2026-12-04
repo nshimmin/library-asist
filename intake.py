@@ -375,7 +375,8 @@ def import_city_code(path, catalog, report, wanted):
         entry = catalog.setdefault(name, {})
         entry.update({"title": f"City Code Chapter {chapter['number']}: {chapter['title']}",
                       "via": "city code"})
-        entry.setdefault("department", sources.DEFAULT_DEPARTMENT)   # city law, enacted by the council
+        # No department here: sources.py works it out from the chapter's subject
+        # ("Public Library" -> Library, "Parks ..." -> Parks and Recreation Commission).
         filed.append((name, status, chapter["sections"]))
 
     if path.parent != RAW / CITY_CODE:   # from the inbox: keep the full text for later chapters
