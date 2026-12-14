@@ -123,6 +123,8 @@ The embedding model and reranker download once from Hugging Face and run inside 
 
 **Prefer PDFs over Word files** for policy manuals. Answers cite PDF page numbers, which residents can check; Word files have no pages. (Best of all is text with headings; converting PDFs that way is planned.)
 
+**Keeping information current.** A copy of a document goes stale the day the original changes, so plan how each source stays current: **read it live** (event calendars, through their feed), **refresh it automatically from its official web address** (web pages, and documents the library posts online; a weekly scheduled refresh is planned), or **keep the official version here** (the staff FAQ). Upload a copy by hand only when a document has no online home, and make sure answers show its date.
+
 **Time-sensitive information** (upcoming events, next meeting dates) is best read live from an official calendar or feed, not saved into the index, which goes stale. **Meeting transcripts record what was said, not a schedule:** "our next meeting is the 11th" means a different month by the time someone asks.
 
 **Staff FAQ tips:**
