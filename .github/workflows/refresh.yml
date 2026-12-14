@@ -1,0 +1,38 @@
+# Refresh sources and rebuild the search index, on GitHub's computers.
+# Step 1: run by hand (the "Run workflow" button) and report what changed.
+# It doesn't save anything yet; that comes in step 2.
+name: Refresh sources and rebuild
+
+on:
+  workflow_dispatch:   # adds a "Run workflow" button on the Actions tab
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest   # one of GitHub's Linux computers
+    steps:
+      - name: Get a copy of the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (the same version the app uses)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-intake.txt
+
+      - name: Download the web pages again
+        run: python intake.py --refresh
+
+      - name: Rebuild only what changed
+        run: python build_index.py
+
+      - name: Report what changed
+        run: |
+          echo "## Files that changed" >> "$GITHUB_STEP_SUMMARY"
+          git status --short >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat inbox/REPORT.md >> "$GITHUB_STEP_SUMMARY"
