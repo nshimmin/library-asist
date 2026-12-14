@@ -1,6 +1,76 @@
 {
  "settings": "13fb44fc76a2bb9c51308febb58dc49eaf000f33093bdd120962322fed98daad",
  "documents": {
+  "city_code/Chapter 15 - Mayor.txt": {
+   "fingerprint": "cd38f0750d7039b083236ae7eab7330495bc7187e3764ed5a33757eb1daf0fd2",
+   "collection": "city_code",
+   "title": "City Code Chapter 15: Mayor",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 15 - Mayor.txt#0"
+   ],
+   "chunks": 7
+  },
+  "city_code/Chapter 16 - Mayor Pro Tem.txt": {
+   "fingerprint": "4d3f3baffa4d095d2379bfe7af31d1e68eeb32ed8e85014bdbde85eba7e3965d",
+   "collection": "city_code",
+   "title": "City Code Chapter 16: Mayor Pro Tem",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 16 - Mayor Pro Tem.txt#0"
+   ],
+   "chunks": 5
+  },
+  "city_code/Chapter 17 - City Council.txt": {
+   "fingerprint": "4521abadcef904ab3c4758c5e3ab915ecaf3d03a6e4beda0bc843e8d8a723f96",
+   "collection": "city_code",
+   "title": "City Code Chapter 17: City Council",
+   "department": "City Council",
+   "doc_ids": [
+    "city_code/Chapter 17 - City Council.txt#0"
+   ],
+   "chunks": 8
+  },
+  "city_code/Chapter 18 - City Clerk.txt": {
+   "fingerprint": "53331c3eaaca2041ad534f311a09f3f559a7d60be836a629904c4369ede66d1e",
+   "collection": "city_code",
+   "title": "City Code Chapter 18: City Clerk",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 18 - City Clerk.txt#0"
+   ],
+   "chunks": 15
+  },
+  "city_code/Chapter 19 - City Treasurer.txt": {
+   "fingerprint": "b6237dc7a61392d4803865fa8e08710c65097d0d4fdfc8472e21750e45607967",
+   "collection": "city_code",
+   "title": "City Code Chapter 19: City Treasurer",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 19 - City Treasurer.txt#0"
+   ],
+   "chunks": 3
+  },
+  "city_code/Chapter 20 - City Attorney.txt": {
+   "fingerprint": "c2956945b9411c5e0a0bf68673e317eb5753bb7e2c912f26f80b6a65fe6ab59d",
+   "collection": "city_code",
+   "title": "City Code Chapter 20: City Attorney",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 20 - City Attorney.txt#0"
+   ],
+   "chunks": 9
+  },
+  "city_code/Chapter 21 - City Administrator.txt": {
+   "fingerprint": "ecfce35fd9e8228e9d9affd45228ffdb97f804f2182a03723b43b29534bf83bd",
+   "collection": "city_code",
+   "title": "City Code Chapter 21: City Administrator",
+   "department": "City of North Liberty",
+   "doc_ids": [
+    "city_code/Chapter 21 - City Administrator.txt#0"
+   ],
+   "chunks": 6
+  },
   "city_code/Chapter 22 - Public Library.txt": {
    "fingerprint": "27184e8cf0a989316ea71eacf26573a65e4adda5796a3f1c1844530bac1fac56",
    "collection": "city_code",
@@ -10,6 +80,36 @@
     "city_code/Chapter 22 - Public Library.txt#0"
    ],
    "chunks": 12
+  },
+  "city_code/Chapter 23 - Parks and Recreation Commission.txt": {
+   "fingerprint": "69210a809f0451132cb9e32645c38571c086cb5362358459cc6868a2ec21d0ed",
+   "collection": "city_code",
+   "title": "City Code Chapter 23: Parks and Recreation Commission",
+   "department": "Parks and Recreation Commission",
+   "doc_ids": [
+    "city_code/Chapter 23 - Parks and Recreation Commission.txt#0"
+   ],
+   "chunks": 9
+  },
+  "city_code/Chapter 24 - Tree and Storm Water Advisory Board.txt": {
+   "fingerprint": "1a0146d6ac042034cbafa69ea474fb8b1eba2ec1bc63c1e9b91921d46a21166f",
+   "collection": "city_code",
+   "title": "City Code Chapter 24: Tree and Storm Water Advisory Board",
+   "department": "Tree and Storm Water Advisory Board",
+   "doc_ids": [
+    "city_code/Chapter 24 - Tree and Storm Water Advisory Board.txt#0"
+   ],
+   "chunks": 8
+  },
+  "city_code/Chapter 26 - Cemetery Board.txt": {
+   "fingerprint": "f3be2b82617084c917d87c1248859e96947f61aba2949d648e0272bf18eab628",
+   "collection": "city_code",
+   "title": "City Code Chapter 26: Cemetery Board",
+   "department": "Cemetery Board",
+   "doc_ids": [
+    "city_code/Chapter 26 - Cemetery Board.txt#0"
+   ],
+   "chunks": 9
   },
   "meetings/video_-aXmCQrk4EY_Public Improvements 2026 Ranshaw Way.txt": {
    "fingerprint": "bf84c9aabfef95dbe81ff75ed5b0dd4682015e4caff530142d8c1aff0b850fb8",
@@ -622,7 +722,7 @@
    "chunks": 3
   },
   "official/Library Services FAQ.txt": {
-   "fingerprint": "8eb7de4a011ff5f204b57744e2d693ef168dcc79f805178e2bea148775ebc75e",
+   "fingerprint": "301c73f2b835b53099ef4970d224767be95ca632ec4ccc016a667bc28d4f535d",
    "collection": "official",
    "title": "Library Services FAQ (staff-maintained)",
    "department": "Library",

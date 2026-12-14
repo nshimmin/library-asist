@@ -42,7 +42,8 @@ DEPARTMENT_BY_TITLE = [
     (r"\blibrary\b", "Library"),   # so "library board" and "city council" match first
 ]
 DEFAULT_DEPARTMENT = "City of North Liberty"
-
+# Where residents can find the city code, for chapters without their own link
+CITY_CODE_HOME = "https://northlibertyiowa.org/government/codes-ordinances"
 
 def source_title(metadata):
     """A readable title for a document, without its web address."""
@@ -85,6 +86,8 @@ def friendly_source(metadata):
     info = SOURCE_INFO.get(name, {})
     if info.get("url"):
         return f"{label} ({info['url']})"
+    if info.get("via") == "city code":   # a chapter without its own link
+        return f"{label} ({CITY_CODE_HOME})"
     if name.startswith("video_"):
         return f"{label} (video: https://youtu.be/{name[6:17]})"   # YouTube IDs are 11 characters
     return label
