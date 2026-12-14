@@ -27,7 +27,7 @@ Running notes for the North Liberty library/city RAG assistant (GitHub: `nshimmi
 
 **Done Dec 4 (PR #17, merged and spot-checked):** the live events tool. WhoFi gave permission (via the director) to fetch the calendar's iCal feed; `events.py` reads it (at most once an hour), expands repeating events, and the assistant's new `get_upcoming_events` tool returns upcoming programs grouped by title with their dates. Nick checked the real feed with `python events.py` and the storytime, kids' programs, ESL, and "this weekend" questions in the app: all good.
 
-**Dec 4:** the answers' tone made warmer and more conversational (prompt only); to be tested.
+**Dec 4:** the answers' tone made warmer and more conversational (prompt only); tested Dec 14, reads well.
 
 **Decided Dec 4 (Nick):** the library's and city's own websites are public record and fine to use. The library site's `Content-Signal` line (silent on `ai-input`) no longer needs a decision. The intake report still flags it each run; optional later tweak: a short "sites we've reviewed" list in `intake.py` so the report says "reviewed" instead of asking again (also useful for other libraries, who'll make their own call).
 
@@ -326,3 +326,4 @@ Skip the optional moderation step, which uses Google Cloud.
 - **Dec 4, 2026:** City Code Chapter 22 tested in the app: the library board questions looked good (Nick). `check_search.py --code "library board powers"`: 22.07 Powers and Duties #1 at 6.90 (next 2.15); all five passages handed to the model were Chapter 22 sections.
 - **Dec 4, 2026:** Nick: the library's and city's websites are public record and fine to use, which settles the library site's content-signal question.
 - **Dec 4, 2026:** Nick spotted that Chapter 22 was labeled "City of North Liberty" though it's about the library, which would have blurred every future chapter into "City." Decided: a department is what a document is about, not who issued it. Nick's edits: a last-in-line `\blibrary\b` → "Library" rule in `sources.py`, `intake.py` no longer stamps code chapters "City," and Chapter 22's `sources.json` entry lost its hand-set department and gained its web address. Full rebuild (department rules are part of the build's settings fingerprint). Chapter 22's chunks are now "Library" and, for 22.03, "Library Board of Trustees."
+- **Dec 14, 2026:** Warmer tone tested (Nick): good. Nick revised the notary FAQ entry to say the library has several notaries (commit d39b1c5); it reaches the app with the next rebuild.
