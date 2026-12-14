@@ -230,8 +230,11 @@ def load_agent(index_version):
         what's happening and when. Use
         search_meeting_records only when the question is about what was said
         or decided at a meeting. Use search_city_code for what city law
-        says, including what a board or official is legally allowed to do.
-        Use more than one if a question needs it. Base your
+        says. For questions about a city board, commission, or official
+        (what it does, what it can decide, how members are chosen), use
+        both search_documents and search_city_code: the web pages say who
+        serves and when they meet, and the code sets out their duties.
+        Use more than one search whenever a question needs it. Base your
         answers only on what the searches return — never use outside general
         knowledge. Never take a date, time, fee, or rule from a meeting
         transcript as current: it records what someone said at a past meeting.
