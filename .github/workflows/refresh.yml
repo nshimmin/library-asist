@@ -50,6 +50,7 @@ jobs:
             echo "Nothing changed, so nothing to save." >> "$GITHUB_STEP_SUMMARY"
           else
             git commit -m "Refresh: re-downloaded web pages and rebuilt the index"
+            git pull --rebase
             git push
             echo "Saved the changes to the repo." >> "$GITHUB_STEP_SUMMARY"
           fi
