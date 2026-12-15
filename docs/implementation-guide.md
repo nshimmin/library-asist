@@ -209,6 +209,8 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 - `The fitz API is deprecated`: a note for the PDF package's maintainers.
 - In general, `INFO` and `WARNING` lines are commentary. A real failure stops the build with a `Traceback` and an error message.
 
+**Weekly refresh (GitHub Actions).** `.github/workflows/refresh.yml` runs every Monday (and from the Actions tab's "Run workflow" button): it re-downloads every web page with `intake.py --refresh`, runs `build_index.py`, and commits only if something changed, so the app updates on its own. It needs `permissions: contents: write` in the file (or Settings → Actions → General → Workflow permissions → "Read and write"). GitHub pauses scheduled workflows on public repositories after 60 days without activity and emails you first; re-enable it on the Actions tab. Because the workflow commits to main, always `git pull` before you start working.
+
 **Git habits:** always `git pull` before starting and before pushing. If a push is rejected as "behind," run `git pull --rebase`, then `git push`.
 
 ---
