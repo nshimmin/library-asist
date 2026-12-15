@@ -5,6 +5,8 @@ name: Refresh sources and rebuild
 
 on:
   workflow_dispatch:   # adds a "Run workflow" button on the Actions tab
+permissions:
+  contents: write   
 
 jobs:
   refresh:
