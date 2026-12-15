@@ -866,14 +866,14 @@
    "chunks": 2
   },
   "official/web_9.txt": {
-   "fingerprint": "eb693ba6c8d6f3fded0e134672bb1fe3e4582ca7aa7bf5dea06cb4dbdf8f0ed8",
+   "fingerprint": "82a7a7c1add7b22ab8b074541a4731d23d81a045c4230e355ae28d542140771c",
    "collection": "official",
    "title": "Board & Commissions | City of North Liberty",
    "department": "City of North Liberty",
    "doc_ids": [
     "official/web_9.txt#0"
    ],
-   "chunks": 11
+   "chunks": 10
   }
  }
 }
