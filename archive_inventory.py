@@ -6,6 +6,7 @@ each item has. Read-only: it changes nothing.
 """
 import sys
 import time
+from collections import Counter
 
 import requests
 
@@ -34,11 +35,12 @@ def list_items():
 
 
 def files_of(identifier):
-    """The item's files that might hold text: (name, format, original or derived)."""
+    """The item's files that might hold text: (name, format, original/derived, size)."""
     r = requests.get(f"https://archive.org/metadata/{identifier}",
                      headers=HEADERS, timeout=30)
     r.raise_for_status()
-    return [(f.get("name", ""), f.get("format", "?"), f.get("source", "?"))
+    return [(f.get("name", ""), f.get("format", "?"), f.get("source", "?"),
+             int(f.get("size") or 0))
             for f in r.json().get("files", [])
             if f.get("name", "").lower().endswith(TEXT_ENDINGS)]
 
@@ -46,28 +48,42 @@ def files_of(identifier):
 items = list_items()
 print(f"{len(items)} items in the collection\n")
 
-kinds = {"plain OCR text (_djvu.txt)": 0, "other .txt": 0,
-         "only archives (tar/gz) or PDF": 0, "no text files": 0}
+kinds = Counter()
+no_text_types = Counter()        # what the no-text items are (image, audio, ...)
+ocr_sizes = []                   # (size, identifier) of every OCR text file
 show_all = "--all" in sys.argv
 for n, item in enumerate(items):
     files = files_of(item["identifier"])
-    names = [name.lower() for name, _, _ in files]
+    names = [name.lower() for name, _, _, _ in files]
     if any(x.endswith("_djvu.txt") for x in names):
         kind = "plain OCR text (_djvu.txt)"
+        ocr_sizes += [(size, item["identifier"]) for name, _, _, size in files
+                      if name.lower().endswith("_djvu.txt")]
     elif any(x.endswith(".txt") for x in names):
         kind = "other .txt"
     elif files:
         kind = "only archives (tar/gz) or PDF"
     else:
         kind = "no text files"
+        no_text_types[item.get("mediatype", "?")] += 1
     kinds[kind] += 1
     if show_all or n < 5:
         print(f"{item['identifier']} | {item.get('mediatype', '?')} | "
               f"{str(item.get('title', ''))[:50]} -> {kind}")
-        for name, fmt, source in files:
-            print(f"    {name}  [{fmt}, {source}]")
+        for name, fmt, source, size in files:
+            print(f"    {name}  [{fmt}, {source}, {size:,} bytes]")
     time.sleep(0.2)   # be polite to archive.org
 
 print("\nSummary:")
 for kind, count in kinds.items():
     print(f"  {count:4d}  {kind}")
+
+print("\nWhat the no-text items are:")
+for mediatype, count in no_text_types.most_common():
+    print(f"  {count:4d}  {mediatype}")
+
+total = sum(size for size, _ in ocr_sizes)
+print(f"\nOCR text: {total / 1_000_000:.1f} MB in {len(ocr_sizes)} files")
+print("Largest:")
+for size, identifier in sorted(ocr_sizes, reverse=True)[:5]:
+    print(f"  {size / 1_000_000:6.2f} MB  {identifier}")
