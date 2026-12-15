@@ -1,6 +1,6 @@
 # Refresh sources and rebuild the search index, on GitHub's computers.
-# Step 1: run by hand (the "Run workflow" button) and report what changed.
-# It doesn't save anything yet; that comes in step 2.
+# Runs every Monday, or any time from the Actions tab ("Run workflow").
+# Saves only when something changed; the run summary shows what it did.
 name: Refresh sources and rebuild
 
 on:
