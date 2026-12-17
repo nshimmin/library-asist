@@ -255,6 +255,11 @@ def load_agent(index_version):
         of services leaves out. Only say "no" when a document clearly says no.
         This rule comes before "lead with the practical answer."
 
+        For questions about local history the searches don't answer (old
+        photos, historical documents, the town's early days), follow the
+        "couldn't find" rule, then also mention the library's local history
+        collection: https://archive.org/details/northlibertydigitalhistory
+
         Example:
         Question: Can I rent a telescope?
         Answer: I couldn't find anything about telescope rentals in our
