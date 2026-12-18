@@ -26,7 +26,7 @@ assistant's index is public, and a statement nobody has reviewed could say
 anything. Opinion groups smaller than MIN_GROUP_SIZE aren't reported on their
 own, so no one's votes can be picked out.
 
-Other communities edit the settings below for its own conversation (s).
+Other communities edit the settings below for their own conversation (s).
 """
 import csv
 import io

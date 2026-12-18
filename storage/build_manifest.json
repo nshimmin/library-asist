@@ -874,6 +874,16 @@
     "official/web_9.txt#0"
    ],
    "chunks": 10
+  },
+  "public_input/Polis - AI in Civic Entities and Spaces.md": {
+   "fingerprint": "586c19e9c5ec525e277797556060a4f0cf1fd7b94de167307952f080c3fc6fc8",
+   "collection": "public_input",
+   "title": "Pol.is conversation: AI in Civic Entities and Spaces",
+   "department": "Community input",
+   "doc_ids": [
+    "public_input/Polis - AI in Civic Entities and Spaces.md#0"
+   ],
+   "chunks": 28
   }
  }
 }
