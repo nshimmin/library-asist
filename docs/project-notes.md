@@ -15,7 +15,7 @@ Running notes for the North Liberty library/city RAG assistant (GitHub: `nshimmi
 
 **Resident input sources (planned):** audio transcripts and Pol.is surveys.
 
-## Next up (updated Dec 17)
+## Next up (updated Dec 18)
 
 **Done Nov 4:** heading-aware chunks, hybrid search (meaning + keyword), reranker (MiniLM) with a score cutoff, passages handed to the model with source labels, and the "How I found this" panel.
 **Done Nov 13:** notary and driver's license FAQ entries; Room Reservations page corrected; November 2026 policy manual; short-query tool description; no citation marks.
@@ -35,6 +35,21 @@ Running notes for the North Liberty library/city RAG assistant (GitHub: `nshimmi
 
 ### Now (Dec 14)
 - **City code, Block A: done (Dec 14).** Chapters 15–21 (Mayor through City Administrator) and 23–26 (Parks and Recreation Commission, Tree and Storm Water Board, Cemetery Board; 25 repealed and skipped) filed with `python intake.py --chapters 15-21,23-26` (no spaces in the list: a space after the comma made the script stop at 21). 10 chapters, 69 sections; departments came out right on their own. Chapters without their own link cite the city's Codes & Ordinances page (`CITY_CODE_HOME` in `sources.py`); Chapter 22 keeps its American Legal link. `check_search.py --city_code`: "parks commission powers" → 23.05 Duties #1 (6.04); "mayor veto" → 15.02 Powers and Duties #1 (3.34); "city clerk duties" → Clerk sections (7.47, 6.96). **Board questions now search both** the web pages and the city code (prompt edit, Dec 14) after "What does the parks commission do?" searched only the web pages. **Tested in the app (Dec 14, Nick): good.** Later blocks: everyday rules (136 sidewalks and snow, 69 parking, 55–57 animals, 53 noise, 105–106 trash, 47 park rules), then the rest.
+
+### First up (Nick, Dec 18): resident input to a public overview of views on AI
+**Goal:** analyze Pol.is results and audio feedback to produce a **public overview of where residents support AI and where they object to it** in public settings. This is the heart of the proposal (Q21–22: input methods like Pol.is and mobile input stations, themes reported to the council, residents shown how their input was used), so it's the closest match to the proposal of anything on the list.
+What each source gives:
+- **Pol.is:** short statements plus agree/disagree/pass votes. Pol.is itself already finds **opinion groups** and **consensus vs. divisive statements**; use its export and report rather than rebuild that.
+- **Audio feedback** (the phone guestbook): recordings, transcribed with **Whisper** (open weight), then treated like written comments.
+- **Themes across both:** Jigsaw's **Sensemaker** (open source), run with an open-weight model instead of its Gemini default (see the Sensemaker section). Its current version doesn't use Pol.is votes (checked Nov 2; check again), so votes come from Pol.is's own analysis.
+Proposed steps:
+1. **Private storage first (blocker for real input).** Recordings, transcripts, and exports stay out of the public repo. Candidate: the library's own Microsoft 365 (SharePoint/OneDrive), only the summary goes public.
+2. **Consent and privacy at collection:** a short notice at the phone and on the Pol.is page (what's recorded, that anonymous quotes may appear in a public report, no names please); transcripts scrubbed of names and identifying details before analysis. Ask the director whether recordings count as library records (Iowa Code §22.7).
+3. **Practice run on public data:** a published Pol.is dataset (Pol.is's open data) through the whole path (votes summary + Sensemaker themes), with no real resident input. Groq is fine for public practice data; for real input, consider Public AI or the offline setup.
+4. **Audio path:** recording → Whisper transcript → scrub → the same comment format.
+5. **The overview:** themes with how much support or objection each has, consensus and divisive points, and a few anonymous quotes. **A librarian reviews every theme and quote before anything is published** (AI drafts, people approve). Where it lives (library website, the app, printed for the council) to decide.
+6. **Later:** connect themes to local information (minutes, code, policy) for the council report, and the feedback loop (proposal Q22).
+Open questions for Nick: is input already being collected (Pol.is conversation started? phone bought?), where should the public overview live, and is the library's Microsoft 365 the right private storage?
 
 ### Next (Dec 17): the record of city actions over time
 **Nick (Dec 17):** the focus is city actions (meetings, agendas, discussions, packets), so people can learn **what happened and why** as the city grew. The library's wider history collection on archive.org is **not** imported (see Future tasks).
@@ -374,3 +389,4 @@ Skip the optional moderation step, which uses Google Cloud.
 - **Dec 15, 2026:** Social services: the library's pared-down North Liberty resource list (Johnson County scope) is the source, **staff only** (Nick: the library shouldn't be responsible for the assistant suggesting services to the public). Waits for the public/staff split.
 - **Dec 17, 2026:** Nick refocused history on **city actions** (meetings, agendas, discussions, packets): what happened and why as the city grew. The archive.org collection is not imported; the assistant points to it, with a separate tool as a later option. Noted as a narrowing of the proposal's "community history" under "Where we differ." Found: the city's older meeting pages hold agendas and minutes as text back to at least 2017, with complete packets as PDFs. Next: a read-only inventory of those pages.
 - **Dec 17, 2026:** Correction: the older meeting pages and packet PDFs found by search no longer exist on the city's site (they redirect to the CivicClerk portal and `northlibertyiowa.gov`); search engines show old copies. Where older records live now is the first question, for Nick's look at the portal and the clerk conversation.
+- **Dec 18, 2026:** Nick: one of the first things to work on is analyzing Pol.is results and audio feedback into a **public overview of residents' support for and objections to AI** in public settings. Added as "First up" with proposed steps (private storage and consent first, a practice run on public Pol.is data, Whisper for audio, Sensemaker for themes, librarian review before publishing).
