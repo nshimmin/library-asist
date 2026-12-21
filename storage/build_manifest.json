@@ -111,6 +111,56 @@
    ],
    "chunks": 9
   },
+  "meetings/Minutes 2026-10-13 City Council Regular Session.txt": {
+   "fingerprint": "59103d2eef72fda2c4e4deec11351bf887d23a09ace6b6b02b3f51b984dde25b",
+   "collection": "meetings",
+   "title": "City Council Minutes, October 13, 2026 (Regular Session)",
+   "department": "City Council",
+   "doc_ids": [
+    "meetings/Minutes 2026-10-13 City Council Regular Session.txt#0"
+   ],
+   "chunks": 1
+  },
+  "meetings/Minutes 2026-10-27 City Council Regular Session.txt": {
+   "fingerprint": "65e20af42934e41620486882b22517e11688b7e51677bb831f8956287644e374",
+   "collection": "meetings",
+   "title": "City Council Minutes, October 27, 2026 (Regular Session)",
+   "department": "City Council",
+   "doc_ids": [
+    "meetings/Minutes 2026-10-27 City Council Regular Session.txt#0"
+   ],
+   "chunks": 5
+  },
+  "meetings/Minutes 2026-11-10 City Council Regular Session.txt": {
+   "fingerprint": "2f66ea1fc09c7ac12933d01f757cf6351bb8e6440f577a08c06d68358bb8ea23",
+   "collection": "meetings",
+   "title": "City Council Minutes, November 10, 2026 (Regular Session)",
+   "department": "City Council",
+   "doc_ids": [
+    "meetings/Minutes 2026-11-10 City Council Regular Session.txt#0"
+   ],
+   "chunks": 7
+  },
+  "meetings/Minutes 2026-11-24 City Council Regular Session.txt": {
+   "fingerprint": "7f926121d63df6971d3981640f70e554119ec3f88bf657ee45edaeb434eefb13",
+   "collection": "meetings",
+   "title": "City Council Minutes, November 24, 2026 (Regular Session)",
+   "department": "City Council",
+   "doc_ids": [
+    "meetings/Minutes 2026-11-24 City Council Regular Session.txt#0"
+   ],
+   "chunks": 1
+  },
+  "meetings/Minutes 2026-12-08 City Council Regular Session.txt": {
+   "fingerprint": "fd8eb4e37f5b24eb9b3fa130b3c6b0c763c1c388894dbfd87326e4e3bb85dab9",
+   "collection": "meetings",
+   "title": "City Council Minutes, December 8, 2026 (Regular Session)",
+   "department": "City Council",
+   "doc_ids": [
+    "meetings/Minutes 2026-12-08 City Council Regular Session.txt#0"
+   ],
+   "chunks": 5
+  },
   "meetings/video_-aXmCQrk4EY_Public Improvements 2026 Ranshaw Way.txt": {
    "fingerprint": "bf84c9aabfef95dbe81ff75ed5b0dd4682015e4caff530142d8c1aff0b850fb8",
    "collection": "meetings",
