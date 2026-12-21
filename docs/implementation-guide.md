@@ -82,7 +82,7 @@ The embedding model and reranker download once from Hugging Face and run inside 
 | `build_index.py` | Updates `storage/` from `data/`, processing only new, changed, or removed documents (`--full` rebuilds everything) |
 | `intake.py` | Files new documents: drop files in `inbox/` or add links to `inbox/links.txt`, and it puts each in the right collection, adds it to `sources.json`, and writes a report (`inbox/REPORT.md`). `--refresh` downloads every saved web page again. |
 | `inbox/` | Where new documents go (`links.txt` for web addresses) |
-| `sources_raw/` | Originals of converted documents (web pages as downloaded) |
+| `sources_raw/` | Originals kept for later use: the city code's full text (`--chapters` files chapters from it). Web pages as downloaded go in `sources_raw/web/` for troubleshooting but aren't committed (git-ignored): the page itself is the original, re-downloaded every week. |
 | `check_search.py` | Shows what the search finds for a question, step by step, with scores (no AI cost) |
 | `events.py` | Reads the library's event calendar live for the events tool; `python events.py` shows what the assistant would get |
 
@@ -160,7 +160,7 @@ Don't add a custom `.devcontainer` setup file. Custom setup images repeatedly fr
 2. Drop files in `inbox/` and add web addresses to `inbox/links.txt`, then run `python intake.py`. Read `inbox/REPORT.md`: it lists where each document went and anything to check (a title taken from the file name, a missing web address, a guessed department).
 3. `python build_index.py`. It only processes documents that are new, changed, moved, or removed, and lists them. The first build (or `python build_index.py --full`) does everything and is slow; after that a small edit takes seconds.
 4. `python check_search.py "a question about the new content"` to confirm it's found.
-5. Commit and push `inbox`, `data`, `sources_raw`, `sources.json`, and `storage`.
+5. Commit and push `inbox`, `data`, `sources_raw`, `sources.json`, `storage`, and `prepared`.
 6. The app notices the new index and reloads it on its own.
 
 **What needs a rebuild:**
@@ -176,7 +176,7 @@ Don't add a custom `.devcontainer` setup file. Custom setup images repeatedly fr
 | Item | Goes to | How |
 |---|---|---|
 | YouTube link | `data/meetings/` | The video's captions, with its title, date, and video ID at the top |
-| Other web link | `data/official/` | The page's main content (menus and footers dropped); the page as downloaded is kept in `sources_raw/web/` |
+| Other web link | `data/official/` | The page's main content (menus and footers dropped); the page as downloaded is saved in `sources_raw/web/` on your computer (not committed) |
 | PDF, text, or Markdown file | `data/official/` | Filed as it is (PDFs stay PDFs, so answers can cite page numbers) |
 | Text file that starts like a transcript (`Title:` / `Published:` / `Video ID:`) | `data/meetings/` | Filed as it is |
 | Text file of a city code of ordinances | `data/city_code/` | Split into one file per chapter, one heading per section (`city_code.py`); the full text is kept in `sources_raw/city_code/`. `--chapters 22` files only those chapters (also `22,23` or `20-26`). |
@@ -209,7 +209,7 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 - `The fitz API is deprecated`: a note for the PDF package's maintainers.
 - In general, `INFO` and `WARNING` lines are commentary. A real failure stops the build with a `Traceback` and an error message.
 
-**Weekly refresh (GitHub Actions).** `.github/workflows/refresh.yml` runs every Monday (and from the Actions tab's "Run workflow" button): it re-downloads every web page with `intake.py --refresh`, runs `build_index.py`, and commits only if something changed, so the app updates on its own. It needs `permissions: contents: write` in the file (or Settings → Actions → General → Workflow permissions → "Read and write"). GitHub pauses scheduled workflows on public repositories after 60 days without activity and emails you first; re-enable it on the Actions tab. Because the workflow commits to main, always `git pull` before you start working.
+**Weekly refresh (GitHub Actions).** `.github/workflows/refresh.yml` runs every Monday (and from the Actions tab's "Run workflow" button): it re-downloads every web page with `intake.py --refresh`, gets the latest Pol.is results with `polis.py`, runs `build_index.py`, and commits only if something changed (it saves `data`, `sources.json`, `storage`, and `prepared`), so the app updates on its own. It needs `permissions: contents: write` in the file (or Settings → Actions → General → Workflow permissions → "Read and write"). GitHub pauses scheduled workflows on public repositories after 60 days without activity and emails you first; re-enable it on the Actions tab. Because the workflow commits to main, always `git pull` before you start working. If a run stops with "cannot pull with rebase: You have unstaged changes," some file the workflow doesn't save changed during the run: either add its folder to the save step or, if it shouldn't be in the repo at all, git-ignore it (Dec 21: downloaded web pages in `sources_raw/web/`).
 
 **Git habits:** always `git pull` before starting and before pushing. If a push is rejected as "behind," run `git pull --rebase`, then `git push`.
 
