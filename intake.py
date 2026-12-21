@@ -14,6 +14,7 @@ Where things go:
   a file (PDF, text, Markdown)     -> data/official/   (the safe default)
   a meeting transcript text file   -> data/meetings/   (starts with Title / Published / Video ID)
   a city code (code of ordinances) -> data/city_code/  (one file per chapter; see city_code.py)
+  a file in inbox/minutes/         -> data/meetings/   (meeting minutes: Word, PDF, or text; see minutes.py)
   a file in inbox/<folder>/        -> data/<folder>/   (your choice overrides the guess)
 
 The city code's full text is kept in sources_raw/city_code/. To add more
@@ -41,6 +42,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 
 import city_code   # splits a code of ordinances into chapters
+import minutes     # reads which meeting a set of minutes records
 import sources     # department rules, so the report can show each document's department
 
 INBOX = Path("inbox")
@@ -53,6 +55,7 @@ CATALOG = Path("sources.json")
 DEFAULT_COLLECTION = "official"
 MEETINGS = "meetings"
 CITY_CODE = "city_code"
+MINUTES = "minutes"               # a document type: filed in the meetings collection
 LIST_EACH = 10    # report each chapter by name up to this many; more get one summary line
 FILED_AS_IS = {".pdf", ".txt", ".md"}   # Word, PowerPoint, and Excel need converters (planned)
 WHOLE_PAGE = "whole-page"               # the mark in links.txt for listing pages
@@ -415,18 +418,60 @@ def import_city_code(path, catalog, report, wanted):
                         f"city adopts amendments, drop in a newer copy.")
     return CITY_CODE
 
+def import_minutes(path, catalog, report):
+    """File meeting minutes in data/meetings/ as text, named and titled from
+    their own heading, without the claims list. The original leaves the inbox:
+    the city keeps the official copy."""
+    shown = path.relative_to(INBOX).as_posix()
+    if path.suffix.lower() not in (".docx", ".pdf", ".txt"):
+        report.not_filed.append(f"{shown}: minutes can be Word (.docx), PDF, or text files. {STAYS}")
+        return False
+    text = minutes.read_text(path)
+    if len(text.strip()) < minutes.TOO_LITTLE_TEXT:
+        report.not_filed.append(f"{shown}: there's no text in it (probably a scan). Reading scans "
+                                f"(OCR) is planned; for now, use a Word version if there is one. {STAYS}")
+        return False
+    details = minutes.meeting_details(text)
+    if not details:
+        report.not_filed.append(f"{shown}: the board and meeting date weren't found at the top, so "
+                                f"it wasn't filed. Check that it's minutes. (If the heading is laid "
+                                f"out differently, the settings in minutes.py may need a change.) {STAYS}")
+        return False
+
+    text, claims_cut = minutes.without_claims(text)
+    name = minutes.file_name(details)
+    target = DATA / MEETINGS / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    status = ("new" if not target.exists() else
+              "unchanged" if target.read_text(encoding="utf-8") == text else "replaced the earlier copy")
+    target.write_text(text, encoding="utf-8")
+    catalog.setdefault(name, {}).update({"title": minutes.title(details), "url": minutes.MINUTES_HOME,
+                                         "via": "minutes", "date": f"{details['date']:%Y-%m-%d}"})
+    path.unlink()
+    place = target.relative_to(DATA).as_posix()
+    report.filed.append(f"{place} ({status}, from {shown}): {describe(name, catalog)}")
+    if claims_cut:
+        report.check.append(f"{place}: the claims list was left out. Check that the text ends "
+                            f"where the minutes do.")
+    return True
 
 def import_file(path, catalog, report, wanted=None):
     """Move a file from the inbox into its collection."""
     shown = path.relative_to(INBOX).as_posix()
     suffix = path.suffix.lower()
+    folders = path.relative_to(INBOX).parts[:-1]
+    if folders and folders[0] == MINUTES:   # the type was chosen: minutes
+        return import_minutes(path, catalog, report)
+    if suffix == ".pdf" and len(document_start(path).strip()) < minutes.TOO_LITTLE_TEXT:
+        report.not_filed.append(f"{shown}: there's no text in it (probably a scan), so the "
+                                f"search couldn't read it. Reading scans (OCR) is planned. {STAYS}")
+        return False
     if suffix not in FILED_AS_IS:
         report.not_filed.append(f"{shown}: {suffix or 'files without an extension'} can't be read "
                                 f"yet (converters for Word, PowerPoint, and Excel are planned). "
                                 f"Save it as a PDF and drop that in instead. {STAYS}")
         return False
 
-    folders = path.relative_to(INBOX).parts[:-1]
     if suffix == ".txt" and (not folders or folders[0] == CITY_CODE):
         if city_code.looks_like_city_code(path.read_text(encoding="utf-8", errors="replace")):
             return import_city_code(path, catalog, report, wanted)
