@@ -33,6 +33,7 @@ jobs:
 
       - name: Get the latest Pol.is results
         run: |
+          set -o pipefail
           echo "## Pol.is results" >> "$GITHUB_STEP_SUMMARY"
           python polis.py | tee -a "$GITHUB_STEP_SUMMARY"
 

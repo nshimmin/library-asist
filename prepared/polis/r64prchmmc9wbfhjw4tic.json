@@ -1,32 +1,40 @@
 {
-  "as_of": "December 18, 2026",
+  "as_of": "December 21, 2026",
   "channel": "Pol.is (anonymous online voting)",
   "topic": "AI in Civic Entities and Spaces",
   "description": "How should AI be used in our communities at a local level? In our civic entities, services, and public spaces? And who gets to make decisions on what happens with AI? \n\nWe're looking at ways to gather real community input on these questions \u2014 not just surveys, but tools that actually show where our community agrees, even across differences.",
   "source": "https://pol.is/report/r64prchmmc9wbfhjw4tic",
-  "participants": 15,
+  "participants": 17,
   "groups": {
-    "B": 10,
+    "A": 6,
+    "B": 7,
     "C": 4
   },
-  "people_in_small_groups": 1,
+  "people_in_small_groups": 0,
+  "not_yet_counted": 1,
   "statements": [
     {
       "id": 0,
       "text": "Teachers should be allowed to use AI to draft lesson plans and administrative paperwork.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 10,
-        "disagree": 2,
+        "agree": 11,
+        "disagree": 4,
         "pass": 2,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 3,
+          "disagree": 3,
+          "pass": 0,
+          "voted": 6
+        },
         "B": {
-          "agree": 6,
-          "disagree": 1,
+          "agree": 5,
+          "disagree": 0,
           "pass": 2,
-          "voted": 9
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -39,19 +47,25 @@
     {
       "id": 1,
       "text": "High schools should offer mandatory classes teaching students how to use AI responsibly.",
-      "label": "Leans toward agreeing",
+      "label": "Divides the opinion groups",
       "votes": {
-        "agree": 8,
+        "agree": 9,
         "disagree": 3,
-        "pass": 3,
-        "voted": 14
+        "pass": 5,
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 3,
+          "disagree": 0,
+          "pass": 3,
+          "voted": 6
+        },
         "B": {
-          "agree": 4,
+          "agree": 2,
           "disagree": 3,
           "pass": 2,
-          "voted": 9
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -66,17 +80,23 @@
       "text": "AI should never be used to grade student assignments or exams.",
       "label": "Divides the opinion groups",
       "votes": {
-        "agree": 4,
+        "agree": 7,
         "disagree": 5,
         "pass": 5,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 4,
+          "disagree": 1,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
-          "agree": 1,
+          "agree": 0,
           "disagree": 4,
-          "pass": 4,
-          "voted": 9
+          "pass": 3,
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -91,17 +111,23 @@
       "text": "The city should use AI chatbots to handle basic public inquiries and service requests 24/7.",
       "label": "Divides the opinion groups",
       "votes": {
-        "agree": 7,
-        "disagree": 5,
-        "pass": 3,
-        "voted": 15
+        "agree": 6,
+        "disagree": 7,
+        "pass": 4,
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 0,
+          "disagree": 5,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
           "agree": 3,
-          "disagree": 4,
+          "disagree": 1,
           "pass": 3,
-          "voted": 10
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -114,19 +140,25 @@
     {
       "id": 4,
       "text": "Using AI to process permit applications or zoning requests will speed up city development.",
-      "label": "Leans toward agreeing",
+      "label": "Divides the opinion groups",
       "votes": {
         "agree": 7,
-        "disagree": 1,
+        "disagree": 4,
         "pass": 6,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 0,
+          "disagree": 3,
+          "pass": 3,
+          "voted": 6
+        },
         "B": {
-          "agree": 3,
+          "agree": 4,
           "disagree": 0,
-          "pass": 6,
-          "voted": 9
+          "pass": 3,
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -141,17 +173,23 @@
       "text": "Facial recognition technology should be completely banned in public parks and municipal buildings.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 9,
+        "agree": 12,
         "disagree": 3,
         "pass": 2,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
+        "A": {
           "agree": 6,
-          "disagree": 1,
+          "disagree": 0,
+          "pass": 0,
+          "voted": 6
+        },
+        "B": {
+          "agree": 3,
+          "disagree": 2,
           "pass": 2,
-          "voted": 9
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -166,17 +204,23 @@
       "text": "The city should use AI video analytics to detect public safety hazards like fires, crashes, or severe weather.",
       "label": "Divides the opinion groups",
       "votes": {
-        "agree": 5,
-        "disagree": 3,
+        "agree": 6,
+        "disagree": 5,
         "pass": 6,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 1,
+          "disagree": 4,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
-          "agree": 0,
-          "disagree": 3,
-          "pass": 6,
-          "voted": 9
+          "agree": 1,
+          "disagree": 1,
+          "pass": 5,
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -192,16 +236,22 @@
       "label": "Divides the opinion groups",
       "votes": {
         "agree": 6,
-        "disagree": 5,
-        "pass": 4,
-        "voted": 15
+        "disagree": 8,
+        "pass": 3,
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 1,
+        "A": {
+          "agree": 0,
           "disagree": 5,
-          "pass": 4,
-          "voted": 10
+          "pass": 1,
+          "voted": 6
+        },
+        "B": {
+          "agree": 2,
+          "disagree": 3,
+          "pass": 2,
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -217,16 +267,22 @@
       "label": "Divides the opinion groups",
       "votes": {
         "agree": 5,
-        "disagree": 6,
+        "disagree": 9,
         "pass": 3,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 0,
+          "disagree": 5,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
-          "agree": 4,
-          "disagree": 2,
-          "pass": 3,
-          "voted": 9
+          "agree": 5,
+          "disagree": 0,
+          "pass": 2,
+          "voted": 7
         },
         "C": {
           "agree": 0,
@@ -241,17 +297,23 @@
       "text": "Local government should never share or sell resident data to train third-party AI models.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 11,
+        "agree": 14,
         "disagree": 1,
         "pass": 2,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 7,
+        "A": {
+          "agree": 5,
           "disagree": 1,
+          "pass": 0,
+          "voted": 6
+        },
+        "B": {
+          "agree": 6,
+          "disagree": 0,
           "pass": 1,
-          "voted": 9
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -266,17 +328,23 @@
       "text": "Residents should have the explicit right to opt out of having their data collected by city AI tools.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 13,
+        "agree": 16,
         "disagree": 1,
         "pass": 0,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 9,
+        "A": {
+          "agree": 6,
           "disagree": 0,
           "pass": 0,
-          "voted": 9
+          "voted": 6
+        },
+        "B": {
+          "agree": 6,
+          "disagree": 1,
+          "pass": 0,
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -292,16 +360,22 @@
       "label": "Broad disagreement",
       "votes": {
         "agree": 1,
-        "disagree": 10,
+        "disagree": 13,
         "pass": 3,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
+        "A": {
           "agree": 0,
-          "disagree": 6,
-          "pass": 3,
-          "voted": 9
+          "disagree": 5,
+          "pass": 1,
+          "voted": 6
+        },
+        "B": {
+          "agree": 1,
+          "disagree": 4,
+          "pass": 2,
+          "voted": 7
         },
         "C": {
           "agree": 0,
@@ -316,17 +390,23 @@
       "text": "Local government contracts should prioritize tech companies that pledge not to replace local human labor with AI.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 10,
+        "agree": 13,
         "disagree": 1,
         "pass": 3,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 5,
+          "disagree": 0,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
-          "agree": 6,
+          "agree": 4,
           "disagree": 1,
           "pass": 2,
-          "voted": 9
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -342,16 +422,22 @@
       "label": "Leans toward disagreeing",
       "votes": {
         "agree": 1,
-        "disagree": 7,
+        "disagree": 10,
         "pass": 6,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 0,
+          "disagree": 5,
+          "pass": 1,
+          "voted": 6
+        },
         "B": {
           "agree": 0,
-          "disagree": 4,
-          "pass": 5,
-          "voted": 9
+          "disagree": 3,
+          "pass": 4,
+          "voted": 7
         },
         "C": {
           "agree": 1,
@@ -366,17 +452,23 @@
       "text": "Important decisions about public assistance benefits should always involve a final review by a human staff member.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 14,
+        "agree": 16,
         "disagree": 0,
         "pass": 1,
-        "voted": 15
+        "voted": 17
       },
       "groups": {
+        "A": {
+          "agree": 6,
+          "disagree": 0,
+          "pass": 0,
+          "voted": 6
+        },
         "B": {
-          "agree": 9,
+          "agree": 6,
           "disagree": 0,
           "pass": 1,
-          "voted": 10
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -391,17 +483,23 @@
       "text": "Public art, murals, and architectural designs funded by the city must be created by human artists, not generated by AI.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 14,
+        "agree": 17,
         "disagree": 0,
         "pass": 0,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 9,
+        "A": {
+          "agree": 6,
           "disagree": 0,
           "pass": 0,
-          "voted": 9
+          "voted": 6
+        },
+        "B": {
+          "agree": 7,
+          "disagree": 0,
+          "pass": 0,
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -416,17 +514,23 @@
       "text": "We should prioritize human connection in municipal life over speed, efficiency, and automated algorithms.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 12,
+        "agree": 15,
         "disagree": 1,
         "pass": 1,
-        "voted": 14
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 9,
+        "A": {
+          "agree": 6,
           "disagree": 0,
           "pass": 0,
-          "voted": 9
+          "voted": 6
+        },
+        "B": {
+          "agree": 6,
+          "disagree": 1,
+          "pass": 0,
+          "voted": 7
         },
         "C": {
           "agree": 3,
@@ -441,17 +545,23 @@
       "text": "Tech companies providing AI to our city must sign legally binding guarantees to prevent racial and gender bias.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 11,
+        "agree": 13,
         "disagree": 1,
         "pass": 3,
-        "voted": 15
+        "voted": 17
       },
       "groups": {
-        "B": {
-          "agree": 7,
+        "A": {
+          "agree": 6,
           "disagree": 0,
+          "pass": 0,
+          "voted": 6
+        },
+        "B": {
+          "agree": 3,
+          "disagree": 1,
           "pass": 3,
-          "voted": 10
+          "voted": 7
         },
         "C": {
           "agree": 4,
@@ -464,19 +574,25 @@
     {
       "id": 18,
       "text": "AI should be used to translate local government documents into more languages.",
-      "label": "Broad agreement",
+      "label": "Divides the opinion groups",
       "votes": {
         "agree": 7,
-        "disagree": 0,
-        "pass": 3,
-        "voted": 10
+        "disagree": 2,
+        "pass": 4,
+        "voted": 13
       },
       "groups": {
+        "A": {
+          "agree": 1,
+          "disagree": 2,
+          "pass": 3,
+          "voted": 6
+        },
         "B": {
           "agree": 3,
           "disagree": 0,
-          "pass": 3,
-          "voted": 6
+          "pass": 1,
+          "voted": 4
         },
         "C": {
           "agree": 3,
@@ -491,36 +607,48 @@
       "text": "It should be presented as an option, never as a requirement when contacting a public service.",
       "label": "Broad agreement",
       "votes": {
-        "agree": 6,
+        "agree": 8,
         "disagree": 0,
-        "pass": 0,
-        "voted": 6
+        "pass": 1,
+        "voted": 9
       },
       "groups": {
+        "A": {
+          "agree": 4,
+          "disagree": 0,
+          "pass": 1,
+          "voted": 5
+        },
         "B": {
-          "agree": 5,
+          "agree": 4,
           "disagree": 0,
           "pass": 0,
-          "voted": 5
+          "voted": 4
         }
       }
     },
     {
       "id": 22,
       "text": "The city should embrace AI to improve services and learning while preserving privacy and human connection.",
-      "label": "Too few votes to say yet",
+      "label": "Divides the opinion groups",
       "votes": {
         "agree": 2,
-        "disagree": 0,
+        "disagree": 3,
         "pass": 1,
-        "voted": 3
+        "voted": 6
       },
       "groups": {
+        "A": {
+          "agree": 0,
+          "disagree": 3,
+          "pass": 1,
+          "voted": 4
+        },
         "B": {
           "agree": 2,
           "disagree": 0,
-          "pass": 1,
-          "voted": 3
+          "pass": 0,
+          "voted": 2
         }
       }
     }

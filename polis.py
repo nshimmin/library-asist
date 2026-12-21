@@ -21,7 +21,9 @@ reads three of them:
 and checks its counts against a fourth, comment-groups.csv (Pol.is's own totals).
 
 The vote totals are counted here, from participant-votes.csv, so that test
-accounts can be left out. Only approved statements are included: the
+accounts can be left out. Like Pol.is's own report, it counts only participants
+Pol.is has placed in an opinion group; someone who has voted only a few times
+has no group yet (a blank group-id) and is counted once they do. Only approved statements are included: the
 assistant's index is public, and a statement nobody has reviewed could say
 anything. Opinion groups smaller than MIN_GROUP_SIZE aren't reported on their
 own, so no one's votes can be picked out.
@@ -145,7 +147,7 @@ def check_against_polis(approved, voters, left_out_voters, polis_totals):
 
 
 # ---- The counts, once ---------------------------------------------------------------
-def analyze(summary, approved, voters):
+def analyze(summary, approved, voters, not_yet_counted=0):
     """Everything both files need: the conversation, its opinion groups, and each
     approved statement's counts and label."""
     by_group = {}
@@ -170,6 +172,7 @@ def analyze(summary, approved, voters):
             "participants": len(voters),
             "groups": {GROUP_LETTERS[int(g)]: len(m) for g, m in shown.items()},
             "people_in_small_groups": sum(len(m) for g, m in by_group.items() if g not in shown),
+            "not_yet_counted": not_yet_counted,
             "statements": statements}
 
 
@@ -198,7 +201,11 @@ def markdown(results, as_of):
         f"{len(results['statements'])} approved by a moderator. Pol.is sorted participants into "
         f"opinion groups by how they voted ({group_sizes}"
         + (f"; {people(hidden)} in smaller groups counted in the totals only" if hidden else "")
-        + "). These are the people who chose to take part, not a random sample of residents, "
+                + "). "
+        + (f"{people(results['not_yet_counted'])} who voted only a few times "
+           f"{'is' if results['not_yet_counted'] == 1 else 'are'} not counted yet, as in Pol.is's "
+           f"own report. " if results["not_yet_counted"] else "")
+        + "These are the people who chose to take part, not a random sample of residents, "
         "and with this few, one vote can move a percentage a lot.",
         "",
         "## Where people agree", "", *listed("Broad agreement"), "",
@@ -227,11 +234,14 @@ def without_date(text):
 def main():
     folder = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
     summary, approved, everyone, polis_totals = read_results(folder)
-    voters = [v for v in everyone if v["participant"] not in LEAVE_OUT]
-    left_out_voters = [v for v in everyone if v["participant"] in LEAVE_OUT]
+    grouped = [v for v in everyone if v["group-id"].strip()]   # as Pol.is counts them
+    voters = [v for v in grouped if v["participant"] not in LEAVE_OUT]
+    left_out_voters = [v for v in grouped if v["participant"] in LEAVE_OUT]
+    not_yet_counted = sum(1 for v in everyone
+                          if not v["group-id"].strip() and v["participant"] not in LEAVE_OUT)
     problems = check_against_polis(approved, voters, left_out_voters, polis_totals)
 
-    results = analyze(summary, approved, voters)
+    results = analyze(summary, approved, voters, not_yet_counted)
     as_of = f"{date.today():%B} {date.today().day}, {date.today().year}"
     topic = results["topic"]
 
@@ -258,7 +268,8 @@ def main():
     CATALOG.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
 
     print(f"{target.as_posix()}: {'updated' if changed else 'unchanged'} "
-          f"({len(approved)} approved statements, {len(voters)} participants)")
+        f"({len(approved)} approved statements, {len(voters)} participants"
+          + (f", {not_yet_counted} not counted yet" if not_yet_counted else "") + ")")
     print(f"{numbers.as_posix()}: the numbers for reports")
     if problems:
         print("Please check: our counts don't match Pol.is's for")
