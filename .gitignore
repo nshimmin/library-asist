@@ -19,3 +19,7 @@ venv/
 
 # The intake report is rewritten on every run (see intake.py)
 inbox/REPORT.md
+
+# Web pages as downloaded: the page itself is the original, re-downloaded every
+# week. (The city code's full text in sources_raw/city_code/ IS kept.)
+sources_raw/web/
