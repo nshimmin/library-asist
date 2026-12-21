@@ -712,14 +712,14 @@
    "chunks": 19
   },
   "official/Contact.txt": {
-   "fingerprint": "7cc060e9f879cfbf43fae6e09e8f51ad18df386d228879b34004d30257b9ddb8",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Contact, Hours, and Location",
    "department": "Library",
    "doc_ids": [
     "official/Contact.txt#0"
    ],
-   "chunks": 3
+   "chunks": 1
   },
   "official/Library Services FAQ.txt": {
    "fingerprint": "301c73f2b835b53099ef4970d224767be95ca632ec4ccc016a667bc28d4f535d",
@@ -786,94 +786,94 @@
    "chunks": 2
   },
   "official/web_0.txt": {
-   "fingerprint": "3fab546a9f49b3747191072990152baed32db74849756e1a8fdf4c17dbc206b8",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Accessibility",
    "department": "Library",
    "doc_ids": [
     "official/web_0.txt#0"
    ],
-   "chunks": 5
+   "chunks": 1
   },
   "official/web_1.txt": {
-   "fingerprint": "6915717d0d76cabddcb300c24d52a8af02bdf14131cae14417a85015f99e3712",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Adventure Pass",
    "department": "Library",
    "doc_ids": [
     "official/web_1.txt#0"
    ],
-   "chunks": 5
+   "chunks": 1
   },
   "official/web_2.txt": {
-   "fingerprint": "33bb797ed7f10dde9883036f330f15b4cbb2254c892a8435360c25426c75acc6",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Book Bike",
    "department": "Library",
    "doc_ids": [
     "official/web_2.txt#0"
    ],
-   "chunks": 3
+   "chunks": 1
   },
   "official/web_3.txt": {
-   "fingerprint": "4ae8f52a11fe92151186167deaeb707d65fd1324f252f41becb2ccfa5bd9868c",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Storywalk",
    "department": "Library",
    "doc_ids": [
     "official/web_3.txt#0"
    ],
-   "chunks": 2
+   "chunks": 1
   },
   "official/web_4.txt": {
-   "fingerprint": "9aa365cfeb7544a9f243e73e20e2d4fa895965f6a1052ba8f1ba881ffdc40010",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Reading Challenges",
    "department": "Library",
    "doc_ids": [
     "official/web_4.txt#0"
    ],
-   "chunks": 3
+   "chunks": 1
   },
   "official/web_5.txt": {
-   "fingerprint": "b9b0cb3d151716208fddd700627f190ad86c4364f35478425448ed24f2f107fc",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Seeds, Plants and Gardening",
    "department": "Library",
    "doc_ids": [
     "official/web_5.txt#0"
    ],
-   "chunks": 3
+   "chunks": 1
   },
   "official/web_6.txt": {
-   "fingerprint": "52e100e4d6b7feda32cce1c547b96f72f6d7d845800a5aa79bee2e54966612b7",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Resources",
    "department": "Library",
    "doc_ids": [
     "official/web_6.txt#0"
    ],
-   "chunks": 19
+   "chunks": 1
   },
   "official/web_7.txt": {
-   "fingerprint": "0463a3c6f9b2ddd974c516e05c50f9ecb59642a8539174677958e2ea91a9978e",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Room Reservations",
    "department": "Library",
    "doc_ids": [
     "official/web_7.txt#0"
    ],
-   "chunks": 2
+   "chunks": 1
   },
   "official/web_9.txt": {
-   "fingerprint": "82a7a7c1add7b22ab8b074541a4731d23d81a045c4230e355ae28d542140771c",
+   "fingerprint": "c19a192dff1f2561798a1b02a03e787d3cea382f0730e35cc94c2fb388bcd8cb",
    "collection": "official",
    "title": "Board & Commissions | City of North Liberty",
    "department": "City of North Liberty",
    "doc_ids": [
     "official/web_9.txt#0"
    ],
-   "chunks": 10
+   "chunks": 1
   },
   "public_input/Polis - AI in Civic Entities and Spaces.md": {
    "fingerprint": "26ac143d01971467a8fbd71762681c99f2da271bd3c1ffff83209b65386f9251",
