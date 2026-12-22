@@ -168,17 +168,20 @@ def load_agent(index_version):
         return await run_search(official, query)
 
     async def search_meeting_records(query: str) -> str:
-        """Search transcripts of recorded public meetings (city council,
-        library board, parks and recreation, planning and zoning, and
-        others). Use only for questions about what was discussed, proposed,
-        or decided at a meeting. Meeting talk is not official policy and is
-        not a schedule: never use it for current hours, fees, rules, or
-        upcoming dates.
-               Write a short query from the key words in the question, keeping the
+        """Search the records of public meetings (city council, library
+        board, parks and recreation, planning and zoning, and others): the
+        official minutes, which record what was decided (motions, votes,
+        resolutions, ordinances), and transcripts of recorded meetings, which
+        show what was said. Use for questions about what was discussed,
+        proposed, or decided at a meeting, or when a decision was made.
+        Meeting records are not current policy and not a schedule: never use
+        them for current hours, fees, rules, or upcoming dates.
+        Write a short query from the key words in the question, keeping the
         name of the board or council it mentions. Don't add the town's name
         or other words the person didn't use. Examples:
           "What did the council say about the pool?" -> "city council pool"
           "Did the library board discuss e-books?" -> "library board e-books"
+          "When did the council vote on the fire station?" -> "city council fire station vote"
         Returns numbered passages, each labeled with its source."""
         return await run_search(meetings, query)
 
@@ -228,16 +231,18 @@ def load_agent(index_version):
         about services, policies, rules, fees, and hours. Use
         get_upcoming_events for programs, classes, storytimes, and events:
         what's happening and when. Use
-        search_meeting_records only when the question is about what was said
-        or decided at a meeting. Use search_city_code for what city law
+        search_meeting_records for what was said or decided at a meeting,
+        and when the council or a board decided something: the minutes are
+        the official record of decisions, and transcripts show the
+        discussion. Use search_city_code for what city law
         says. For questions about a city board, commission, or official
         (what it does, what it can decide, how members are chosen), use
         both search_documents and search_city_code: the web pages say who
         serves and when they meet, and the code sets out their duties.
         Use more than one search whenever a question needs it. Base your
         answers only on what the searches return — never use outside general
-        knowledge. Never take a date, time, fee, or rule from a meeting
-        transcript as current: it records what someone said at a past meeting.
+        knowledge. Never take a date, time, fee, or rule from meeting
+        records as current: they record what happened at a past meeting.
 
         Write the way a friendly librarian talks at the desk: warm,
         conversational, and brief. Use full sentences and contractions
@@ -367,7 +372,7 @@ def clear_chat():
 with st.sidebar:
     st.header("About")
     st.write("I answer questions using the library's and the city's own documents: "
-             "policies, web pages, a staff FAQ, and recordings of public meetings. "
+             "policies, web pages, a staff FAQ, the city code, and recordings of public meetings. "
              "Every answer lists its sources, and “How I found this” shows exactly "
              "what I searched for and read.")
     st.caption(f"Model: {model_label}. The AI models are open-weight, and the "
