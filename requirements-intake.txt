@@ -3,3 +3,4 @@
 trafilatura          # web pages: keeps the main content, drops menus and footers
 html2text            # listing pages ("whole-page"): the whole page, links included
 youtube-transcript-api   # meeting video transcripts
+python-docx          # Word documents (meeting minutes)
