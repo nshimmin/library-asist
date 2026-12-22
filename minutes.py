@@ -47,8 +47,8 @@ def read_text(path):
                 lines.append("  ".join(cell.text for cell in row.cells))
         return "\n".join(lines)
     if suffix == ".pdf":
-        import fitz   # PyMuPDF
-        with fitz.open(path) as pdf:
+        import pymupdf
+        with pymupdf.open(path) as pdf:
             return "\n".join(page.get_text() for page in pdf)
     return path.read_text(encoding="utf-8", errors="replace")
 
