@@ -312,8 +312,8 @@ def import_youtube(url, video_id, catalog, report):
 def document_start(path):
     """The first few thousand characters of a text file, or of a PDF's first pages."""
     if path.suffix.lower() == ".pdf":
-        import fitz   # PyMuPDF
-        with fitz.open(path) as pdf:
+        import pymupdf   # PyMuPDF
+        with pymupdf.open(path) as pdf:
             return "".join(pdf[i].get_text() for i in range(min(2, pdf.page_count)))[:3000]
     return path.read_text(encoding="utf-8", errors="replace")[:3000]
 
@@ -340,8 +340,8 @@ def file_title(path):
         first_line = path.read_text(encoding="utf-8", errors="replace").splitlines()[0]
         return first_line.removeprefix("Title: ").strip(), "its Title line"
     if path.suffix.lower() == ".pdf":
-        import fitz   # PyMuPDF
-        with fitz.open(path) as pdf:
+        import pymupdf   # PyMuPDF
+        with pymupdf.open(path) as pdf:
             title = (pdf.metadata or {}).get("title", "").strip()
         if title and not title.lower().startswith(("microsoft word", "untitled")):
             return title, "the PDF's own title"
