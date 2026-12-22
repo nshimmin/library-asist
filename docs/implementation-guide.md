@@ -52,6 +52,7 @@ Technically it's a **retrieval-augmented (RAG) assistant**: it searches your doc
 | `trafilatura` | Downloads web pages and keeps only the main content (drops menus, footers) | Apache 2.0 |
 | `html2text` | Saves a whole page as text, links included (for listing pages) | GPL 3.0 |
 | `youtube-transcript-api` | Gets the captions of meeting videos (see the note in section 9) | MIT |
+| `python-docx` | Reads Word documents (meeting minutes, `minutes.py`) | MIT |
 | `torch` (CPU version) | Needed to build the search index | BSD |
 
 **Planned:** pin exact package versions (or a lock file) before packaging. Unpinned installs can stall for a long time while pip works out which versions fit together.
@@ -74,6 +75,9 @@ The embedding model and reranker download once from Hugging Face and run inside 
 | `app.py` | The chat app (prompt, search tool, answer display) |
 | `sources.py` | Titles, web links, and departments for every document (the source line), plus the department rules to edit for your community |
 | `docs/` | This guide, the project notes, and the test questions |
+| `minutes.py` | Reads meeting minutes put in `inbox/minutes/`: which board, date, and session they record (from their own heading, not the file name), and leaves out the claims list. Settings at the top for your community's minutes. |
+| `polis.py` | Turns a Pol.is conversation's public results into a searchable document and a numbers file for reports (see "Pol.is results" in section 5). Settings at the top: the report ID and test accounts to leave out. |
+| `prepared/` | Prepared numbers for reports (Pol.is counts), kept outside `data/` so they aren't indexed twice |
 | `search.py` | **All search settings in one place:** models, chunking, how many passages, the not-found cutoff. Shared by the app and the scripts so they always match. |
 | `requirements.txt` | Packages the app needs |
 | `data/` | Your documents. **Each folder is one collection** with its own search tool: `data/official/` (policies, web pages, staff FAQ) and `data/meetings/` (meeting transcripts). |
@@ -180,10 +184,19 @@ Don't add a custom `.devcontainer` setup file. Custom setup images repeatedly fr
 | PDF, text, or Markdown file | `data/official/` | Filed as it is (PDFs stay PDFs, so answers can cite page numbers) |
 | Text file that starts like a transcript (`Title:` / `Published:` / `Video ID:`) | `data/meetings/` | Filed as it is |
 | Text file of a city code of ordinances | `data/city_code/` | Split into one file per chapter, one heading per section (`city_code.py`); the full text is kept in `sources_raw/city_code/`. `--chapters 22` files only those chapters (also `22,23` or `20-26`). |
+| A file in `inbox/minutes/` (Word, PDF with text, or text) | `data/meetings/` | Meeting minutes: board, date, and session read from the minutes' own heading; filed as text named like `Minutes 2026-10-27 City Council Regular Session.txt`, titled "City Council Minutes, October 27, 2026 (Regular Session)", linked to the city's meeting portal; the claims list left out; the original removed from the inbox (the city keeps the official copy). A scanned PDF with no text stays in the inbox until OCR is added. |
 | A file in `inbox/<folder>/` | `data/<folder>/` | Your choice overrides the guess |
-| Word, PowerPoint, Excel | stays in the inbox | Converters are planned; save it as a PDF for now |
+| Word, PowerPoint, Excel (other than minutes) | stays in the inbox | Converters are planned; save it as a PDF for now |
 
 Each document gets a catalog entry in `sources.json` (title, web address, and `via`: web, youtube, or file). Dropping a file with the same name as an earlier file replaces it (a new version of the FAQ, say); a web page or transcript can only be updated by importing its link again.
+
+**Adding meeting minutes:**
+1. Put approved minutes (Word, or a PDF with text in it) in `inbox/minutes/`. File names don't matter.
+2. `python intake.py`. Check the report: each set of minutes should show the right board, date, and session. If one says the board and date weren't found, its heading is laid out differently; the settings at the top of `minutes.py` say where the heading ends (`BODY_STARTS`) and how the claims list starts (`CLAIMS_START`).
+3. `python build_index.py`, then commit and push. A second copy of the same meeting replaces the first.
+4. Only approved minutes: drafts in packets change before approval. Approved minutes are a fixed record, so a copy can't go stale.
+
+**Pol.is results:** set `REPORT_ID` (from the report's address, `pol.is/report/<id>`) and any staff test accounts in `LEAVE_OUT` at the top of `polis.py`, then `python polis.py`. It downloads the public results, counts the votes itself (leaving out test accounts and, like Pol.is's own report, anyone Pol.is hasn't placed in an opinion group yet), checks its totals against Pol.is's, keeps only moderator-approved statements, and doesn't show opinion groups under 3 people on their own. The weekly refresh runs it too.
 
 **Adding a web page:**
 1. Add its address to `inbox/links.txt` and run `python intake.py`. Skim the saved file in `data/official/`.
@@ -206,7 +219,7 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 **Build messages you can ignore:**
 - `404 Not Found` for `additional_chat_templates` or `2_Normalize/config.json`: the loader checks for optional files the model doesn't have.
 - `You are sending unauthenticated requests to the HF Hub`: fine for downloading small public models.
-- `The fitz API is deprecated`: a note for the PDF package's maintainers.
+- `The fitz API is deprecated`: PyMuPDF's old name. Our scripts use the new name (`pymupdf`); if it still appears, it comes from another package.
 - In general, `INFO` and `WARNING` lines are commentary. A real failure stops the build with a `Traceback` and an error message.
 
 **Weekly refresh (GitHub Actions).** `.github/workflows/refresh.yml` runs every Monday (and from the Actions tab's "Run workflow" button): it re-downloads every web page with `intake.py --refresh`, gets the latest Pol.is results with `polis.py`, runs `build_index.py`, and commits only if something changed (it saves `data`, `sources.json`, `storage`, and `prepared`), so the app updates on its own. It needs `permissions: contents: write` in the file (or Settings → Actions → General → Workflow permissions → "Read and write"). GitHub pauses scheduled workflows on public repositories after 60 days without activity and emails you first; re-enable it on the Actions tab. Because the workflow commits to main, always `git pull` before you start working. If a run stops with "cannot pull with rebase: You have unstaged changes," some file the workflow doesn't save changed during the run: either add its folder to the save step or, if it shouldn't be in the repo at all, git-ignore it (Dec 21: downloaded web pages in `sources_raw/web/`).
