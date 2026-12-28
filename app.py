@@ -20,8 +20,7 @@ from llama_index.embeddings.huggingface import HuggingFaceEmbedding
 from search import EMBED_MODEL, HybridSearch, make_reranker   # shared search settings (see search.py)
 from sources import friendly_source   # readable source labels (see sources.py)
 import events                         # upcoming programs, read live from the library's calendar (see events.py)
-from llama_index.llms.groq import Groq
-from llama_index.llms.openrouter import OpenRouter
+from models import pick_llm 
 
 PERSIST_DIR = "./storage"
 
@@ -91,41 +90,12 @@ def log_gap(question: str) -> None:
     except Exception:
         pass  # never let the log break the chat
 
-# Fully open model (open weights, training data, and code) from Ai2, served via OpenRouter.
-OPEN_MODEL = "allenai/olmo-3.1-32b-instruct"
-
-
-def pick_llm():
-    """Return (label, llm). Uses the fully open OLMo model if an OpenRouter key is set; otherwise Groq."""
-    openrouter_key = get_secret("openrouter_api")
-    if openrouter_key:
-        model = get_secret("llm_model") or OPEN_MODEL
-        label = f"{model} (via OpenRouter)"
-        return label, OpenRouter(
-            api_key=openrouter_key,
-            model=model,
-            is_function_calling_model=True,
-            context_window=65536,
-            max_tokens=2048,
-            timeout=360.0,
-        )
-
-    groq_key = get_secret("groq_api")
-    if not groq_key:
-        raise ValueError("No model key found. Add openrouter_api or groq_api in Streamlit Cloud: App settings → Secrets.")
-    return "openai/gpt-oss-120b (via Groq)", Groq(
-        api_key=groq_key,
-        model="openai/gpt-oss-120b",
-        request_timeout=360.0,
-        context_window=8000,
-    )
-
 @st.cache_resource(max_entries=1)
 def load_agent(index_version):
     """Build (or load) the index and agent once, then reuse across all user interactions."""
     Settings.embed_model = HuggingFaceEmbedding(model_name=EMBED_MODEL)
 
-    model_label, Settings.llm = pick_llm()
+    model_label, Settings.llm = pick_llm(get_secret)
 
     # The index is built ahead of time by build_index.py (in Codespaces) and committed.
     if not os.path.exists(os.path.join(PERSIST_DIR, "docstore.json")):
