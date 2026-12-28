@@ -372,7 +372,7 @@ def clear_chat():
 with st.sidebar:
     st.header("About")
     st.write("I answer questions using the library's and the city's own documents: "
-             "policies, web pages, a staff FAQ, the city code, and recordings of public meetings. "
+             "policies, web pages, a staff FAQ, the city code, and the minutes and recordings of public meetings. "
              "Every answer lists its sources, and “How I found this” shows exactly "
              "what I searched for and read.")
     st.caption(f"Model: {model_label}. The AI models are open-weight, and the "
