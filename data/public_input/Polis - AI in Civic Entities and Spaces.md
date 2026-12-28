@@ -1,6 +1,6 @@
 # Pol.is conversation: AI in Civic Entities and Spaces
 
-Results as of December 21, 2026. Source: https://pol.is/report/r64prchmmc9wbfhjw4tic
+Results as of December 28, 2026. Source: https://pol.is/report/r64prchmmc9wbfhjw4tic
 
 ## About this conversation
 
@@ -8,7 +8,7 @@ How should AI be used in our communities at a local level? In our civic entities
 
 We're looking at ways to gather real community input on these questions — not just surveys, but tools that actually show where our community agrees, even across differences.
 
-Participants who voted: 17. Statements: 21 approved by a moderator. Pol.is sorted participants into opinion groups by how they voted (Group A: 6 people, Group B: 7 people, Group C: 4 people). 1 person who voted only a few times is not counted yet, as in Pol.is's own report. These are the people who chose to take part, not a random sample of residents, and with this few, one vote can move a percentage a lot.
+Participants who voted: 20. Statements: 21 approved by a moderator. Pol.is sorted participants into opinion groups by how they voted (Group A: 7 people, Group B: 7 people, Group C: 6 people). 1 person who voted only a few times is not counted yet, as in Pol.is's own report. These are the people who chose to take part, not a random sample of residents, and with this few, one vote can move a percentage a lot.
 
 ## Where people agree
 
@@ -36,11 +36,11 @@ Participants who voted: 17. Statements: 21 approved by a moderator. Pol.is sorte
 - The city should use AI video analytics to detect public safety hazards like fires, crashes, or severe weather. (statement 6)
 - AI sensors should be used to track foot traffic in public parks to improve maintenance scheduling. (statement 7)
 - Local businesses should be free to implement public-facing AI without city regulation. (statement 8)
-- AI should be used to translate local government documents into more languages. (statement 18)
 - The city should embrace AI to improve services and learning while preserving privacy and human connection. (statement 22)
 
 ## Leaning one way
 
+- AI should be used to translate local government documents into more languages. (statement 18) (leans toward agreeing)
 - AI adoption in local businesses will boost our regional economy and attract high-paying tech jobs. (statement 13) (leans toward disagreeing)
 
 ## Mixed or unsure
@@ -50,165 +50,167 @@ Participants who voted: 17. Statements: 21 approved by a moderator. Pol.is sorte
 ## Statement 0: Teachers should be allowed to use AI to draft lesson plans and administrative paperwork.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 11 agreed (65%), 4 disagreed (24%), 2 passed (12%).
-Group A (6 voted): 3 agreed (50%), 3 disagreed (50%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 13 agreed (65%), 4 disagreed (20%), 3 passed (15%).
+Group A (7 voted): 4 agreed (57%), 3 disagreed (43%), 0 passed (0%).
 Group B (7 voted): 5 agreed (71%), 0 disagreed (0%), 2 passed (29%).
-Group C (4 voted): 3 agreed (75%), 1 disagreed (25%), 0 passed (0%).
+Group C (6 voted): 4 agreed (67%), 1 disagreed (17%), 1 passed (17%).
 
 ## Statement 1: High schools should offer mandatory classes teaching students how to use AI responsibly.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 9 agreed (53%), 3 disagreed (18%), 5 passed (29%).
-Group A (6 voted): 3 agreed (50%), 0 disagreed (0%), 3 passed (50%).
+Votes: 20 of 20 participants voted. 12 agreed (60%), 3 disagreed (15%), 5 passed (25%).
+Group A (7 voted): 4 agreed (57%), 0 disagreed (0%), 3 passed (43%).
 Group B (7 voted): 2 agreed (29%), 3 disagreed (43%), 2 passed (29%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 2: AI should never be used to grade student assignments or exams.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 7 agreed (41%), 5 disagreed (29%), 5 passed (29%).
-Group A (6 voted): 4 agreed (67%), 1 disagreed (17%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 8 agreed (40%), 5 disagreed (25%), 7 passed (35%).
+Group A (7 voted): 5 agreed (71%), 1 disagreed (14%), 1 passed (14%).
 Group B (7 voted): 0 agreed (0%), 4 disagreed (57%), 3 passed (43%).
-Group C (4 voted): 3 agreed (75%), 0 disagreed (0%), 1 passed (25%).
+Group C (6 voted): 3 agreed (50%), 0 disagreed (0%), 3 passed (50%).
 
 ## Statement 3: The city should use AI chatbots to handle basic public inquiries and service requests 24/7.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 6 agreed (35%), 7 disagreed (41%), 4 passed (24%).
-Group A (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 6 agreed (30%), 10 disagreed (50%), 4 passed (20%).
+Group A (7 voted): 0 agreed (0%), 6 disagreed (86%), 1 passed (14%).
 Group B (7 voted): 3 agreed (43%), 1 disagreed (14%), 3 passed (43%).
-Group C (4 voted): 3 agreed (75%), 1 disagreed (25%), 0 passed (0%).
+Group C (6 voted): 3 agreed (50%), 3 disagreed (50%), 0 passed (0%).
 
 ## Statement 4: Using AI to process permit applications or zoning requests will speed up city development.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 7 agreed (41%), 4 disagreed (24%), 6 passed (35%).
-Group A (6 voted): 0 agreed (0%), 3 disagreed (50%), 3 passed (50%).
+Votes: 20 of 20 participants voted. 7 agreed (35%), 5 disagreed (25%), 8 passed (40%).
+Group A (7 voted): 0 agreed (0%), 4 disagreed (57%), 3 passed (43%).
 Group B (7 voted): 4 agreed (57%), 0 disagreed (0%), 3 passed (43%).
-Group C (4 voted): 3 agreed (75%), 1 disagreed (25%), 0 passed (0%).
+Group C (6 voted): 3 agreed (50%), 1 disagreed (17%), 2 passed (33%).
 
 ## Statement 5: Facial recognition technology should be completely banned in public parks and municipal buildings.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 12 agreed (71%), 3 disagreed (18%), 2 passed (12%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 14 agreed (70%), 4 disagreed (20%), 2 passed (10%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 3 agreed (43%), 2 disagreed (29%), 2 passed (29%).
-Group C (4 voted): 3 agreed (75%), 1 disagreed (25%), 0 passed (0%).
+Group C (6 voted): 4 agreed (67%), 2 disagreed (33%), 0 passed (0%).
 
 ## Statement 6: The city should use AI video analytics to detect public safety hazards like fires, crashes, or severe weather.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 6 agreed (35%), 5 disagreed (29%), 6 passed (35%).
-Group A (6 voted): 1 agreed (17%), 4 disagreed (67%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 9 agreed (45%), 5 disagreed (25%), 6 passed (30%).
+Group A (7 voted): 2 agreed (29%), 4 disagreed (57%), 1 passed (14%).
 Group B (7 voted): 1 agreed (14%), 1 disagreed (14%), 5 passed (71%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 7: AI sensors should be used to track foot traffic in public parks to improve maintenance scheduling.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 6 agreed (35%), 8 disagreed (47%), 3 passed (18%).
-Group A (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 8 agreed (40%), 9 disagreed (45%), 3 passed (15%).
+Group A (7 voted): 0 agreed (0%), 6 disagreed (86%), 1 passed (14%).
 Group B (7 voted): 2 agreed (29%), 3 disagreed (43%), 2 passed (29%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 8: Local businesses should be free to implement public-facing AI without city regulation.
 
 Where people stand: Divides the opinion groups.
-Votes: 17 of 17 participants voted. 5 agreed (29%), 9 disagreed (53%), 3 passed (18%).
-Group A (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 6 agreed (30%), 11 disagreed (55%), 3 passed (15%).
+Group A (7 voted): 1 agreed (14%), 5 disagreed (71%), 1 passed (14%).
 Group B (7 voted): 5 agreed (71%), 0 disagreed (0%), 2 passed (29%).
-Group C (4 voted): 0 agreed (0%), 4 disagreed (100%), 0 passed (0%).
+Group C (6 voted): 0 agreed (0%), 6 disagreed (100%), 0 passed (0%).
 
 ## Statement 9: Local government should never share or sell resident data to train third-party AI models.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 14 agreed (82%), 1 disagreed (6%), 2 passed (12%).
-Group A (6 voted): 5 agreed (83%), 1 disagreed (17%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 17 agreed (85%), 1 disagreed (5%), 2 passed (10%).
+Group A (7 voted): 6 agreed (86%), 1 disagreed (14%), 0 passed (0%).
 Group B (7 voted): 6 agreed (86%), 0 disagreed (0%), 1 passed (14%).
-Group C (4 voted): 3 agreed (75%), 0 disagreed (0%), 1 passed (25%).
+Group C (6 voted): 5 agreed (83%), 0 disagreed (0%), 1 passed (17%).
 
 ## Statement 10: Residents should have the explicit right to opt out of having their data collected by city AI tools.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 16 agreed (94%), 1 disagreed (6%), 0 passed (0%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 19 agreed (95%), 1 disagreed (5%), 0 passed (0%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 6 agreed (86%), 1 disagreed (14%), 0 passed (0%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 11: Automated systems will remove human bias and deliver fairer access to city grants, housing, and social services.
 
 Where people stand: Broad disagreement.
-Votes: 17 of 17 participants voted. 1 agreed (6%), 13 disagreed (76%), 3 passed (18%).
-Group A (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 1 agreed (5%), 15 disagreed (75%), 4 passed (20%).
+Group A (7 voted): 0 agreed (0%), 6 disagreed (86%), 1 passed (14%).
 Group B (7 voted): 1 agreed (14%), 4 disagreed (57%), 2 passed (29%).
-Group C (4 voted): 0 agreed (0%), 4 disagreed (100%), 0 passed (0%).
+Group C (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
 
 ## Statement 12: Local government contracts should prioritize tech companies that pledge not to replace local human labor with AI.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 13 agreed (76%), 1 disagreed (6%), 3 passed (18%).
-Group A (6 voted): 5 agreed (83%), 0 disagreed (0%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 16 agreed (80%), 1 disagreed (5%), 3 passed (15%).
+Group A (7 voted): 6 agreed (86%), 0 disagreed (0%), 1 passed (14%).
 Group B (7 voted): 4 agreed (57%), 1 disagreed (14%), 2 passed (29%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 13: AI adoption in local businesses will boost our regional economy and attract high-paying tech jobs.
 
 Where people stand: Leans toward disagreeing.
-Votes: 17 of 17 participants voted. 1 agreed (6%), 10 disagreed (59%), 6 passed (35%).
-Group A (6 voted): 0 agreed (0%), 5 disagreed (83%), 1 passed (17%).
+Votes: 20 of 20 participants voted. 2 agreed (10%), 10 disagreed (50%), 8 passed (40%).
+Group A (7 voted): 1 agreed (14%), 5 disagreed (71%), 1 passed (14%).
 Group B (7 voted): 0 agreed (0%), 3 disagreed (43%), 4 passed (57%).
-Group C (4 voted): 1 agreed (25%), 2 disagreed (50%), 1 passed (25%).
+Group C (6 voted): 1 agreed (17%), 2 disagreed (33%), 3 passed (50%).
 
 ## Statement 14: Important decisions about public assistance benefits should always involve a final review by a human staff member.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 16 agreed (94%), 0 disagreed (0%), 1 passed (6%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 19 agreed (95%), 0 disagreed (0%), 1 passed (5%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 6 agreed (86%), 0 disagreed (0%), 1 passed (14%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 15: Public art, murals, and architectural designs funded by the city must be created by human artists, not generated by AI.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 17 agreed (100%), 0 disagreed (0%), 0 passed (0%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 20 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 16: We should prioritize human connection in municipal life over speed, efficiency, and automated algorithms.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 15 agreed (88%), 1 disagreed (6%), 1 passed (6%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 18 agreed (90%), 1 disagreed (5%), 1 passed (5%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 6 agreed (86%), 1 disagreed (14%), 0 passed (0%).
-Group C (4 voted): 3 agreed (75%), 0 disagreed (0%), 1 passed (25%).
+Group C (6 voted): 5 agreed (83%), 0 disagreed (0%), 1 passed (17%).
 
 ## Statement 17: Tech companies providing AI to our city must sign legally binding guarantees to prevent racial and gender bias.
 
 Where people stand: Broad agreement.
-Votes: 17 of 17 participants voted. 13 agreed (76%), 1 disagreed (6%), 3 passed (18%).
-Group A (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Votes: 20 of 20 participants voted. 16 agreed (80%), 1 disagreed (5%), 3 passed (15%).
+Group A (7 voted): 7 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 Group B (7 voted): 3 agreed (43%), 1 disagreed (14%), 3 passed (43%).
-Group C (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (6 voted): 6 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 18: AI should be used to translate local government documents into more languages.
 
-Where people stand: Divides the opinion groups.
-Votes: 13 of 17 participants voted. 7 agreed (54%), 2 disagreed (15%), 4 passed (31%).
-Group A (6 voted): 1 agreed (17%), 2 disagreed (33%), 3 passed (50%).
+Where people stand: Leans toward agreeing.
+Votes: 16 of 20 participants voted. 9 agreed (56%), 2 disagreed (12%), 5 passed (31%).
+Group A (7 voted): 2 agreed (29%), 2 disagreed (29%), 3 passed (43%).
 Group B (4 voted): 3 agreed (75%), 0 disagreed (0%), 1 passed (25%).
-Group C (3 voted): 3 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (5 voted): 4 agreed (80%), 0 disagreed (0%), 1 passed (20%).
 
 ## Statement 20: It should be presented as an option, never as a requirement when contacting a public service.
 
 Where people stand: Broad agreement.
-Votes: 9 of 17 participants voted. 8 agreed (89%), 0 disagreed (0%), 1 passed (11%).
-Group A (5 voted): 4 agreed (80%), 0 disagreed (0%), 1 passed (20%).
+Votes: 12 of 20 participants voted. 11 agreed (92%), 0 disagreed (0%), 1 passed (8%).
+Group A (6 voted): 5 agreed (83%), 0 disagreed (0%), 1 passed (17%).
 Group B (4 voted): 4 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (2 voted): 2 agreed (100%), 0 disagreed (0%), 0 passed (0%).
 
 ## Statement 22: The city should embrace AI to improve services and learning while preserving privacy and human connection.
 
 Where people stand: Divides the opinion groups.
-Votes: 6 of 17 participants voted. 2 agreed (33%), 3 disagreed (50%), 1 passed (17%).
-Group A (4 voted): 0 agreed (0%), 3 disagreed (75%), 1 passed (25%).
+Votes: 9 of 20 participants voted. 4 agreed (44%), 3 disagreed (33%), 2 passed (22%).
+Group A (5 voted): 1 agreed (20%), 3 disagreed (60%), 1 passed (20%).
 Group B (2 voted): 2 agreed (100%), 0 disagreed (0%), 0 passed (0%).
+Group C (2 voted): 1 agreed (50%), 0 disagreed (0%), 1 passed (50%).
