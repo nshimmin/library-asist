@@ -39,12 +39,17 @@ def read_text(path):
     """The text of a Word document, PDF, or text file."""
     suffix = path.suffix.lower()
     if suffix == ".docx":
+        # Every paragraph in the document, in order: including those inside
+        # tables, text boxes, and content controls (Word's fill-in boxes, which
+        # city templates use and the simpler document.paragraphs skips).
         import docx   # python-docx
+        from docx.oxml.ns import qn
+        from docx.text.paragraph import Paragraph
         document = docx.Document(path)
-        lines = [p.text for p in document.paragraphs]
-        for table in document.tables:          # rarely used in minutes, but don't lose it
-            for row in table.rows:
-                lines.append("  ".join(cell.text for cell in row.cells))
+        fallback = "{http://schemas.openxmlformats.org/markup-compatibility/2006}Fallback"
+        lines = [Paragraph(p, document).text
+                 for p in document.element.body.iter(qn("w:p"))
+                 if not any(a.tag == fallback for a in p.iterancestors())]   # skip duplicate copies
         return "\n".join(lines)
     if suffix == ".pdf":
         import pymupdf
@@ -58,6 +63,9 @@ def heading(text):
     found = BODY_STARTS.search(text[:2000])
     return text[:found.start()] if found else text[:HEADING_LENGTH]
 
+def has_body(text):
+    """Whether the body of the minutes was read, not just the heading."""
+    return bool(BODY_STARTS.search(text))
 
 def meeting_details(text):
     """The board, date, and session from the heading, or None if it doesn't

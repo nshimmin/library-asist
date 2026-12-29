@@ -23,3 +23,6 @@ inbox/REPORT.md
 # Web pages as downloaded: the page itself is the original, re-downloaded every
 # week. (The city code's full text in sources_raw/city_code/ IS kept.)
 sources_raw/web/
+
+# Reports from report.py are drafts for review, not part of the repo
+reports/

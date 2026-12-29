@@ -112,14 +112,14 @@
    "chunks": 9
   },
   "meetings/Minutes 2026-10-13 City Council Regular Session.txt": {
-   "fingerprint": "59103d2eef72fda2c4e4deec11351bf887d23a09ace6b6b02b3f51b984dde25b",
+   "fingerprint": "b4e082e5ad42d75ea39754406cf83d40b32ed88daed8cee17c6493b444ba79ed",
    "collection": "meetings",
    "title": "City Council Minutes, October 13, 2026 (Regular Session)",
    "department": "City Council",
    "doc_ids": [
     "meetings/Minutes 2026-10-13 City Council Regular Session.txt#0"
    ],
-   "chunks": 1
+   "chunks": 7
   },
   "meetings/Minutes 2026-10-27 City Council Regular Session.txt": {
    "fingerprint": "65e20af42934e41620486882b22517e11688b7e51677bb831f8956287644e374",
@@ -142,14 +142,14 @@
    "chunks": 7
   },
   "meetings/Minutes 2026-11-24 City Council Regular Session.txt": {
-   "fingerprint": "7f926121d63df6971d3981640f70e554119ec3f88bf657ee45edaeb434eefb13",
+   "fingerprint": "b1c8bda6d4b4c3161fd8d26c49b37ec4d6f7be71857c39861276f7af89db75e8",
    "collection": "meetings",
    "title": "City Council Minutes, November 24, 2026 (Regular Session)",
    "department": "City Council",
    "doc_ids": [
     "meetings/Minutes 2026-11-24 City Council Regular Session.txt#0"
    ],
-   "chunks": 1
+   "chunks": 5
   },
   "meetings/Minutes 2026-12-08 City Council Regular Session.txt": {
    "fingerprint": "fd8eb4e37f5b24eb9b3fa130b3c6b0c763c1c388894dbfd87326e4e3bb85dab9",
@@ -772,14 +772,14 @@
    "chunks": 3
   },
   "official/Library Services FAQ.txt": {
-   "fingerprint": "301c73f2b835b53099ef4970d224767be95ca632ec4ccc016a667bc28d4f535d",
+   "fingerprint": "5b12132e20f50c3eda2041aedd1c37017c0e5e5ceb443fc65b192bb4da5aec5d",
    "collection": "official",
    "title": "Library Services FAQ (staff-maintained)",
    "department": "Library",
    "doc_ids": [
     "official/Library Services FAQ.txt#0"
    ],
-   "chunks": 3
+   "chunks": 5
   },
   "official/NLL-Policy-Manual-NOV2026.pdf": {
    "fingerprint": "e5d6a45d52e2491b580b8932578124640a8e44d783cb6ed315ce7db271a0e81c",

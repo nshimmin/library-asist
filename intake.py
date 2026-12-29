@@ -437,6 +437,12 @@ def import_minutes(path, catalog, report):
                                 f"it wasn't filed. Check that it's minutes. (If the heading is laid "
                                 f"out differently, the settings in minutes.py may need a change.) {STAYS}")
         return False
+    
+    if not minutes.has_body(text):
+        report.not_filed.append(f"{shown}: only the heading was read, not the body of the minutes "
+                                f"(no \"call to order\"), so it wasn't filed. If it opens fine in "
+                                f"Word, the reader in minutes.py may need a change. {STAYS}")
+        return False
 
     text, claims_cut = minutes.without_claims(text)
     name = minutes.file_name(details)
