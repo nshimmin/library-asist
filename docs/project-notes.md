@@ -91,6 +91,7 @@ Groq's free tier caps a request at 8,000 tokens per minute, which reports alread
 - **A hard cap:** OpenRouter works on prepaid credits, so spending can't exceed what's loaded (for example, $10). Check whether Groq's billing offers a spending limit before choosing it.
 - **Until then (free tier):** keep requests small (the search-score cutoff, `--check` off). When the recorded comments are added, reports may outgrow 8,000 tokens; the free-tier path is to summarize each channel in its own call first (which matches "summarize each channel on its own, then compare"), then write the report from those summaries.
 - **Waiting on this:** the stronger-model comparison on the report test set.
+- **Nick (Dec 30): probably $10, to revisit the week of Jan 4, 2027** (a reminder is scheduled for Monday, Jan 4, 9 a.m.).
 
 ### Next (Dec 17): the record of city actions over time
 **Nick (Dec 17):** the focus is city actions (meetings, agendas, discussions, packets), so people can learn **what happened and why** as the city grew. The library's wider history collection on archive.org is **not** imported (see Future tasks).
