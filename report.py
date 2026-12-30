@@ -38,7 +38,7 @@ RECORD_COLLECTIONS = {            # collection (folder in data/) -> how the repo
     "city_code": "city code",
 }
 PASSAGES_PER_COLLECTION = 4   # best passages kept from each collection
-MIN_SCORE = 0.0               # search score a passage needs to go in a report (--evidence shows the scores)   
+MIN_SCORE = -1.5              # search score a passage needs to go in a report (--evidence shows the scores)   
 PASSAGE_CHARACTERS = 3000     # longest passage handed to the model (keeps the request small)
 REPORT_TOKENS = 3000          # longest report the model may write
 MAX_QUERIES = 3
@@ -96,7 +96,8 @@ The question, restated in a sentence.
 Two or three sentences: what residents said, how widely, and what the record shows.
 
 ## What residents said
-Channel by channel, with counts. Note where opinion groups agree or split.
+Channel by channel, with counts. For each statement you use, give its label
+(such as "divides the opinion groups") and how the groups split.
 
 ## Likely support
 One of: broad support, broad opposition, mixed or divided, or not enough input
@@ -129,6 +130,13 @@ def load_public_input():
     return [json.loads(p.read_text(encoding="utf-8"))
             for p in sorted(PREPARED.glob("*/*.json"))]
 
+def portion(part, whole):
+    """Plain words for a share, so the report never calls 9 of 20 "a majority"."""
+    if whole and part == whole:
+        return "all"
+    if 2 * part > whole:
+        return "more than half"
+    return "exactly half" if 2 * part == whole else "fewer than half"
 
 def describe_polis(results):
     """One Pol.is conversation, compactly: its counts and labels, statement by statement."""
@@ -142,7 +150,8 @@ def describe_polis(results):
         split = "; ".join(f"group {g}: {c['agree']} agree, {c['disagree']} disagree, {c['pass']} pass"
                           for g, c in s["groups"].items())
         lines.append(f"- Pol.is statement {s['id']}: \"{s['text']}\" {v['agree']} of {v['voted']} "
-                     f"agreed, {v['disagree']} disagreed, {v['pass']} passed. {s['label']}. ({split})")
+                     f"agreed ({portion(v['agree'], v['voted'])}), {v['disagree']} disagreed "
+                     f"({portion(v['disagree'], v['voted'])}), {v['pass']} passed. {s['label']}. ({split})")
     return "\n".join(lines)
 
 
