@@ -4,7 +4,8 @@ community leaders, from what residents said and what the record shows.
     python report.py "Should the city use an AI chatbot to answer residents' questions?"
     python report.py --evidence "..."   # how the queries and what the report would be built from
     python report.py --save "..."       # also save the report in reports/ (not committed)
-
+    python report.py --check "..."      # add a second pass that checks the draft's facts (twice the tokens)
+    
 The steps are fixed, the same every time:
   1. Public input: every prepared channel in prepared/ (Pol.is today; recorded
      comments later), read whole, with exact counts. It isn't searched: search
@@ -37,6 +38,7 @@ RECORD_COLLECTIONS = {            # collection (folder in data/) -> how the repo
     "city_code": "city code",
 }
 PASSAGES_PER_COLLECTION = 4   # best passages kept from each collection
+MIN_SCORE = 0.0               # search score a passage needs to go in a report (--evidence shows the scores)   
 PASSAGE_CHARACTERS = 3000     # longest passage handed to the model (keeps the request small)
 REPORT_TOKENS = 3000          # longest report the model may write
 MAX_QUERIES = 3
@@ -76,6 +78,11 @@ Rules:
 - Read votes carefully. "Remove from the table" means bringing a tabled motion
   back up for a vote, not removing the item; report the vote on the motion
   itself. Absence rules apply in every section, including gaps.
+- The record passages are search results, not the whole record. If they don't
+  mention something, write "the records found don't mention it". Never write
+  that the record contains nothing on it, or that the council hasn't acted.
+- Consider every Pol.is statement that bears on the question, including
+  indirectly (choice, data, human review, cost), not only the obvious one.
 - Plain, neutral language. About one printed page. Start with "## Question";
   add no title, preface, or closing note (the sources and cautions are added
   after your report).
@@ -178,7 +185,7 @@ def search_record(queries):
     Settings.embed_model = HuggingFaceEmbedding(model_name=EMBED_MODEL)
     index = load_index_from_storage(StorageContext.from_defaults(persist_dir=PERSIST_DIR))
     reranker = make_reranker()
-    blocks, sources = [], []
+    blocks, sources, scores = [], [], []
     for name, label in RECORD_COLLECTIONS.items():
         searcher = HybridSearch(index, name, reranker)
         best = {}
@@ -188,26 +195,61 @@ def search_record(queries):
                 if pid not in best or n.score > best[pid].score:
                     best[pid] = n
         for n in sorted(best.values(), key=lambda n: n.score, reverse=True)[:PASSAGES_PER_COLLECTION]:
-            tag = f"R{len(sources) + 1}"
             source = friendly_source(n.node.metadata)
+            if n.score < MIN_SCORE:   # too weak a match: left out, but shown by --evidence
+                scores.append(f"left out ({n.score:.1f}): {source}")
+                continue
+            tag = f"R{len(sources) + 1}"
+            scores.append(f"[{tag}] ({n.score:.1f}): {source}")
             text = n.node.get_content().strip()[:PASSAGE_CHARACTERS]
             blocks.append(f"[{tag}] ({label}) Source: {source}\n{text}")
             sources.append((tag, source))
-    return "\n\n".join(blocks) or "No passages in the record matched this question.", sources
+    record_text = "\n\n".join(blocks) or "No passages in the record matched this question."
+    return record_text, sources, scores
 
 
 # ---- 3. The report -------------------------------------------------------------------
-def write_report(question, input_text, record_text, llm):    
+CHECK_RULES = """You check a draft report against the evidence it was written from.
+Find every number, count, percentage, vote, and date in the draft, and every
+claim that something is absent (such as "no policy addresses it" or "the
+council hasn't acted"). Check each one against the evidence:
+- If it doesn't match the evidence, correct it from the evidence.
+- If an absence claim says more than the passages show, rewrite it as
+  "the records found don't mention ...".
+- If a statement has no support in the evidence at all, remove it.
+Change nothing else: keep the sections, their order, and the wording. Reply with
+only the corrected report, starting with "## Question"."""
+
+
+def evidence_for(question, input_text, record_text):
+    """Everything the model reads: the question, the public input, and the record."""
+    return (f"QUESTION: {question}\n\n"
+            f"PUBLIC INPUT (read whole, with exact counts):\n{input_text}\n\n"
+            f"THE RECORD (search results):\n{record_text}")
+
+
+def write_report(evidence, llm):
     from llama_index.core.llms import ChatMessage
-    evidence = (f"QUESTION: {question}\n\n"
-                f"PUBLIC INPUT (read whole, with exact counts):\n{input_text}\n\n"
-                f"THE RECORD (search results):\n{record_text}")
     reply = llm.chat([ChatMessage(role="system", content=REPORT_RULES),
                       ChatMessage(role="user", content=evidence)])
     return reply.message.content.strip()
 
 
-def closing(channels, sources, model_label):
+def check_report(draft, evidence, llm):
+    """A second pass: the model checks the draft's facts against the evidence and
+    fixes what doesn't match. Checking is an easier job than writing, so it
+    catches misread numbers and votes. A person still reviews the result."""
+    from llama_index.core.llms import ChatMessage
+    reply = llm.chat([ChatMessage(role="system", content=CHECK_RULES),
+                      ChatMessage(role="user", content=f"EVIDENCE:\n{evidence}\n\nDRAFT REPORT:\n{draft}")])
+    checked = reply.message.content.strip()
+    if not checked.startswith("## Question"):
+        print("Note: the check didn't return a report, so this is the unchecked draft.", file=sys.stderr)
+        return draft
+    return checked
+
+
+def closing(channels, sources, model_label, checked):
     """Sources and cautions, written by this script so they're always complete."""
     lines = ["## Sources and cautions", ""]
     for results in channels:
@@ -218,8 +260,9 @@ def closing(channels, sources, model_label):
     lines += ["",
               "*The people who took part chose to; they aren't a random sample of residents, "
               "and with small numbers one person can move a percentage a lot. This report was "
-              f"drafted by an AI model ({model_label}) from the sources above; check it against "
-              "them before relying on it. It informs a decision; it doesn't make one.*"]
+              f"drafted{', then checked against its sources,' if checked else ''} by an AI model "
+              f"({model_label}); a person should still check it before relying on it. It informs "
+              "a decision; it doesn't make one.*"]
     return "\n".join(lines)
 
 
@@ -238,22 +281,30 @@ def main():
     channels = load_public_input()
     input_text = describe_input(channels)
     queries = [question] + write_queries(question, llm)   # the question itself too, so poor queries can't lose the key passage
-    record_text, sources = search_record(queries)
+    record_text, sources, scores = search_record(queries)
 
     if "--evidence" in flags:   # what the report would be built from, without writing it
-        print(f"QUERIES: {' | '.join(queries)}\n\nPUBLIC INPUT:\n{input_text}\n\nTHE RECORD:\n{record_text}")
+        print(f"QUERIES: {' | '.join(queries)}\n\nSEARCH SCORES (cutoff {MIN_SCORE}):\n"
+              + "\n".join(scores)
+              + f"\n\nPUBLIC INPUT:\n{input_text}\n\nTHE RECORD:\n{record_text}")
         return
 
-    body = write_report(question, input_text, record_text, llm)
+    evidence = evidence_for(question, input_text, record_text)
+    draft = write_report(evidence, llm)
+    checked = "--check" in flags
+    body = check_report(draft, evidence, llm) if checked else draft
     report = (f"# Report: {question}\n\n*Prepared {date.today():%B} {date.today().day}, "
               f"{date.today().year}. Record searched for: {'; '.join(queries)}*\n\n{body}\n\n"
-              f"{closing(channels, sources, model_label)}\n")
+              f"{closing(channels, sources, model_label, checked)}\n")
     print(report)
     if "--save" in flags:
         REPORTS.mkdir(exist_ok=True)
         path = REPORTS / f"{date.today():%Y-%m-%d} {slug(question)}.md"
         path.write_text(report, encoding="utf-8")
         print(f"Saved: {path.as_posix()}")
+        if checked:
+            path.with_name(path.stem + " (draft before check).md").write_text(draft + "\n", encoding="utf-8")
+            print("Also saved the draft from before the check, to compare.")
 
 
 if __name__ == "__main__":
