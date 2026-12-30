@@ -36,8 +36,8 @@ RECORD_COLLECTIONS = {            # collection (folder in data/) -> how the repo
     "meetings": "meeting minutes and transcripts",
     "city_code": "city code",
 }
-PASSAGES_PER_COLLECTION = 3   # best passages kept from each collection
-PASSAGE_CHARACTERS = 1500     # longest passage handed to the model (keeps the request small)
+PASSAGES_PER_COLLECTION = 4   # best passages kept from each collection
+PASSAGE_CHARACTERS = 3000     # longest passage handed to the model (keeps the request small)
 REPORT_TOKENS = 3000          # longest report the model may write
 MAX_QUERIES = 3
 PREPARED = Path("prepared")
@@ -62,7 +62,23 @@ Rules:
   shows, fairly, including views that disagree.
 - If the evidence doesn't cover part of the question, say so plainly. A gap in
   the record is a finding, not a failure.
-- Plain, neutral language. About one printed page.
+- A passage may cover several agenda items. Attach each detail (a vote, a
+  comment, "no comments were received") only to the item it belongs to.
+- Leave out passages that aren't clearly about the question. Never guess a
+  connection ("presumably", "likely refers to").
+- Don't name members of the public or repeat personal things they shared;
+  describe what was said ("several residents spoke against the cameras").
+  Officials and staff acting in their roles may be named.
+- Public comment recorded in meeting minutes is resident input too: report
+  it as its own channel (about how many spoke, and which way), separate from
+  Pol.is. When the record shows a decision was made after public comment,
+  say so; don't treat a missing poll question as a gap or suggest polling on it.
+- Read votes carefully. "Remove from the table" means bringing a tabled motion
+  back up for a vote, not removing the item; report the vote on the motion
+  itself. Absence rules apply in every section, including gaps.
+- Plain, neutral language. About one printed page. Start with "## Question";
+  add no title, preface, or closing note (the sources and cautions are added
+  after your report).
 
 Write the report in Markdown with exactly these sections:
 
@@ -77,8 +93,9 @@ Channel by channel, with counts. Note where opinion groups agree or split.
 
 ## Likely support
 One of: broad support, broad opposition, mixed or divided, or not enough input
-yet. Then the statements it rests on, with their counts. This is an estimate
-from related statements, not a vote on this exact question; say so.
+yet, judged from every channel (Pol.is and public comment alike). Then what it
+rests on, with counts. This is an estimate, not a vote on this exact question;
+say so.
 
 ## What the record shows
 Current policies, procedures, city code, and past decisions that bear on the
@@ -136,7 +153,8 @@ QUERY_RULES = f"""Write up to {MAX_QUERIES} short search queries (2 to 5 words e
 finding a community's records about the question: library and city documents,
 meeting minutes and transcripts, and city code. Search for the subject itself,
 not for opinions: leave out words like residents, think, feel, support, should.
-Keep names of things (programs, boards, companies). One query per line, nothing else."""
+Keep names of things (programs, boards, companies), and use the terms a U.S. city
+would use. One query per line, nothing else."""
 
 def write_queries(question, llm):
     """Short record searches for the question, written by the model."""
@@ -219,7 +237,7 @@ def main():
     model_label, llm = pick_llm(get_secret, context_window=32000, max_tokens=REPORT_TOKENS)
     channels = load_public_input()
     input_text = describe_input(channels)
-    queries = write_queries(question, llm)
+    queries = [question] + write_queries(question, llm)   # the question itself too, so poor queries can't lose the key passage
     record_text, sources = search_record(queries)
 
     if "--evidence" in flags:   # what the report would be built from, without writing it
