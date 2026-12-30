@@ -100,6 +100,30 @@ Not-found checks (the documents don't cover these; the answer should start "I co
 - **Nov 13 lessons:** (1) The assistant writes its own search query; padding it with "North Liberty Library" buried the FAQ, while `check_search.py` with Nick's wording found it at #1. **Always compare the app's "Searched for" line with `check_search.py` on that exact query.** (2) An index-only push isn't picked up until the app reloads; if "How I found this" cites a deleted file, the app is on the old index.
 - **Lesson (keyword search):** keyword search only matches words that trim to the same root. Writing FAQ entries with the common variants ("notary," "notarize," "notarization") is a lasting fix that also helps patrons scanning the FAQ.
 
+## Report test set (report.py, Dec 2026)
+
+Questions a community leader might bring (Nick approved 1–4 on Dec 22; 5 replaced the library-board question, since the library never shares patron data). Run each with `python report.py --save "..."` and read it as that leader would: facts right, fair to both sides, decision left with them.
+
+1. *City council:* Should the city use an AI chatbot to answer residents' questions and service requests?
+2. *City administration or parks:* What would residents think of AI sensors or cameras in city parks, and what do our current policies allow?
+3. *School leader:* How does the community feel about teachers using AI, including for grading?
+4. *Business owner:* Would the community support local businesses using customer-facing AI without city rules?
+5. *Already decided in public:* What would residents think about the city using license plate cameras, and what has the council decided? (Tests that a report recognizes a decision made after public comment, rather than asking for more input.)
+
+### Baseline, Dec 30, 2026 (openai/gpt-oss-120b via Groq, free tier; no `--check`)
+
+| Question | Right | Wrong |
+|---|---|---|
+| 5 (license plate cameras), 4th run | Public comment reported as its own channel (14 spoke, nearly all against), no names; the Oct 13 tabling vote; no Golfview mix-up; no "presumably" | Misread "remove from the table" as removing the item (4–0) and lost the actual 3–1 vote to remove; "likely support: not enough input" despite the public comment; suggested a Pol.is question on a decided matter |
+| 1 (chatbot) | Group counts exactly right; "the records found don't mention…" used | Named a resident; Golfview "no comments" attached to the wrong item; "a clear majority (10 of 20)"; missed statement 20 ("an option, never a requirement", 11 of 12); asked how the council might vote |
+| 2 (park sensors) | Pol.is counts right; right three statements | Record empty (the Oct 13 Flock passage fell under the 0 cutoff this run); "moderate majority" for 9 of 20; group splits left out (A 0–6, C 6–0 on park sensors); absence overclaim; missed statement 10 |
+| 3 (teachers) | Counts, groups, and labels right; "majority" used correctly (13 of 20) | Absence overclaim ("the official record is silent"); 10 passages, mostly noise, with the cutoff at −1.5 |
+| 4 (businesses) | Counts, groups, percentages right; "the records found do not mention…"; the library's internet policy line about AI tools found | Missed related statements (17, bias guarantees; 13, economy); thin "alignment" |
+
+**Errors that repeat:** absence overclaims (4 of 5), related statements missed (4 of 5), "majority" misused (3, before the plain-words fix), agenda items mixed up (2), a resident named (1). **Fixed by code rather than rules:** shares in plain words ("9 of 20 agreed (fewer than half)") ended the "majority" errors; asking for each statement's group split got the splits in. **The checking pass** (`--check`, the same model checking its own draft) changed only wording on the one report compared; kept optional. **Search cutoff:** 0 lost the key passage once; −1.5 let noise back in; to revisit with the stronger-model test. **Scope finding:** school leaders' questions need school district records, which aren't in the collections (noted, not added).
+
+**Next:** the same five questions with one stronger open-weight model (as the writer, or as the checker), compared against this baseline.
+
 ## Diagnosis and plan (Nov 2)
 
 1. **Display bug (Q9).** ✅ Fixed.

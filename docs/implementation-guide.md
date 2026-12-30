@@ -219,6 +219,7 @@ Each document gets a catalog entry in `sources.json` (title, web address, and `v
 **Build messages you can ignore:**
 - `404 Not Found` for `additional_chat_templates` or `2_Normalize/config.json`: the loader checks for optional files the model doesn't have.
 - `You are sending unauthenticated requests to the HF Hub`: fine for downloading small public models.
+- `You are sending unauthenticated requests to the HF Hub`: harmless. The search models are public and are downloaded once per computer. Only if a run fails with a Hugging Face rate-limit (429) error: make a free account, create a read-only token, and add it as a secret named `HF_TOKEN` (GitHub Actions, Codespaces, Streamlit); the library reads it automatically.
 - `The fitz API is deprecated`: PyMuPDF's old name. Our scripts use the new name (`pymupdf`); if it still appears, it comes from another package.
 - In general, `INFO` and `WARNING` lines are commentary. A real failure stops the build with a `Traceback` and an error message.
 
